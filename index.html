@@ -60,6 +60,18 @@
   .site h3 { font-size: 17px; margin: 0 0 4px; }
   .site p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
   .site a { font-size: 14px; font-weight: 600; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .stat .num { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); line-height: 1.1; margin-bottom: 6px; }
+  .stat .label { color: var(--muted); font-size: 14px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
+  .timeline li:first-child { border-top: 0; padding-top: 0; }
+  .timeline .when { color: var(--muted); font-size: 14px; padding-top: 2px; }
+  .timeline h3 { font-size: 17px; margin: 0 0 2px; }
+  .timeline .where { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 6px; }
+  .timeline p { margin: 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; } }
   footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
   footer .links { margin-bottom: 14px; }
   footer .btn { font-size: 14px; padding: 7px 13px; }
@@ -82,6 +94,18 @@
 </header>
 
 <main>
+  <section aria-label="Highlights">
+    <div class="wrap">
+      <h2>Highlights</h2>
+      <div class="stats">
+        <div class="stat"><span class="num">2</span><span class="label">Chrome extensions published on the Chrome Web Store</span></div>
+        <div class="stat"><span class="num">7</span><span class="label">counties and towns supported by Parcel Permit Scout</span></div>
+        <div class="stat"><span class="num">179</span><span class="label">lots checked in one real builder's Eagle County run</span></div>
+        <div class="stat"><span class="num">2.6&times;</span><span class="label">LLM throughput gain measured in my UCF benchmark</span></div>
+      </div>
+    </div>
+  </section>
+
   <section class="about">
     <div class="wrap">
       <h2>About</h2>
@@ -95,9 +119,9 @@
       <h2>Featured projects</h2>
       <div class="grid">
         <article class="card featured">
-          <span class="kind">Chrome extension · Live</span>
+          <span class="kind">Chrome extension · Live since Dec 2026</span>
           <h3>Opening Day Scout</h3>
-          <p>Finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar.</p>
+          <p>Finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar. Also tracks booking rules for Washington, Oregon, California and Florida state parks.</p>
           <div class="tags"><span>JavaScript</span><span>Manifest V3</span><span>Calendar APIs</span></div>
           <div class="actions">
             <a href="https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli">Chrome Web Store</a>
@@ -106,9 +130,9 @@
           </div>
         </article>
         <article class="card featured">
-          <span class="kind">Chrome extension · Live</span>
+          <span class="kind">Chrome extension · Live since Nov 2026</span>
           <h3>Parcel Permit Scout</h3>
-          <p>Checks the building permits and inspections for every lot in a spreadsheet on county and town permit portals, and builds a call list of lots with nothing on record.</p>
+          <p>Checks the building permits and inspections for every lot in a spreadsheet on county and town permit portals, and builds a call list of lots with nothing on record. Works in 7 counties and towns across Colorado, Florida, North Carolina and Washington.</p>
           <div class="tags"><span>JavaScript</span><span>Manifest V3</span><span>Excel / CSV</span></div>
           <div class="actions">
             <a href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Chrome Web Store</a>
@@ -138,6 +162,30 @@
           <div class="actions"><a href="https://github.com/Lisle2002/Syllabus-to-Calendar-Sync">View on GitHub</a></div>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Experience &amp; education</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">Dec 2026 – present</div>
+          <div><h3>Creator &amp; Developer</h3><p class="where">Opening Day Scout</p><p>Designed, built and published a Chrome extension that helps RV owners and campers find sites that fit their rig and book the minute reservations open.</p></div>
+        </li>
+        <li>
+          <div class="when">Oct 2026 – present</div>
+          <div><h3>Creator &amp; Developer</h3><p class="where">Parcel Permit Scout</p><p>Designed, built and published a Chrome extension that researches permits and inspections for builders, developers, land buyers and agents, and helps them reach lot owners.</p></div>
+        </li>
+        <li>
+          <div class="when">Starting Jan 2027</div>
+          <div><h3>Graduate program in cybersecurity</h3><p class="where">University of Central Florida</p></div>
+        </li>
+        <li>
+          <div class="when">2026</div>
+          <div><h3>B.S. in Psychology</h3><p class="where">Southeastern University</p></div>
+        </li>
+      </ul>
     </div>
   </section>
 
