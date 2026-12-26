@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicholas Lisle · Projects</title>
+<meta name="description" content="Nicholas Lisle builds Chrome extensions, Python tools and websites. Psychology graduate starting graduate study in cybersecurity at UCF.">
+<meta property="og:title" content="Nicholas Lisle · Projects">
+<meta property="og:description" content="Chrome extensions, Python tools and websites by Nicholas Lisle.">
+<meta property="og:url" content="https://lisle2002.github.io/">
+<style>
+  :root {
+    --bg: #fbfbfa; --surface: #ffffff; --text: #1b1d21; --muted: #5d636d;
+    --line: #e4e5e8; --accent: #0f6e6a; --accent-soft: #e3f1f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111316; --surface: #181b1f; --text: #e9eaec; --muted: #9aa1ab;
+      --line: #2a2e34; --accent: #4fc2b8; --accent-soft: #16302e;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+  header.hero { padding: 88px 0 56px; border-bottom: 1px solid var(--line); }
+  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 12px; }
+  h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; }
+  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--line); color: var(--text); background: var(--surface);
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1514; } }
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 24px; font-weight: 600; }
+  .about p { font-size: 17px; max-width: 680px; margin: 0 0 14px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    padding: 22px; display: flex; flex-direction: column;
+  }
+  .card.featured { border-top: 3px solid var(--accent); }
+  .kind { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; align-self: flex-start; margin-bottom: 12px; }
+  .card h3 { font-size: 19px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
+  .card .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
+  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
+  .site { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; background: var(--surface); }
+  .site h3 { font-size: 17px; margin: 0 0 4px; }
+  .site p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+  .site a { font-size: 14px; font-weight: 600; }
+  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
+  footer .links { margin-bottom: 14px; }
+  footer .btn { font-size: 14px; padding: 7px 13px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Projects &amp; portfolio</p>
+    <h1>Nicholas Lisle</h1>
+    <p class="lede">I build practical tools that take tedious, repetitive work off people's plates: Chrome extensions, Python utilities and websites.</p>
+    <div class="links">
+      <a class="btn primary" href="#projects">See my work</a>
+      <a class="btn" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Lisle2002">GitHub</a>
+      <a class="btn" href="https://www.youtube.com/@Lisle2002">YouTube</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p>I graduated from Southeastern University in 2026 with a B.S. in Psychology, and I'm starting a graduate program in cybersecurity at the University of Central Florida in January 2027.</p>
+      <p>Psychology taught me to start with how people actually work. Most of what I build begins with a real person stuck doing something by hand, and ends with a tool that does it for them. I work mainly in HTML, JavaScript and Python.</p>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Featured projects</h2>
+      <div class="grid">
+        <article class="card featured">
+          <span class="kind">Chrome extension · Live</span>
+          <h3>Opening Day Scout</h3>
+          <p>Finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar.</p>
+          <div class="tags"><span>JavaScript</span><span>Manifest V3</span><span>Calendar APIs</span></div>
+          <div class="actions">
+            <a href="https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli">Chrome Web Store</a>
+            <a href="https://lisle2002.github.io/Opening-Day-Scout/">Website</a>
+            <a href="https://www.youtube.com/watch?v=EpSGUWGVLng">Demo</a>
+          </div>
+        </article>
+        <article class="card featured">
+          <span class="kind">Chrome extension · Live</span>
+          <h3>Parcel Permit Scout</h3>
+          <p>Checks the building permits and inspections for every lot in a spreadsheet on county and town permit portals, and builds a call list of lots with nothing on record.</p>
+          <div class="tags"><span>JavaScript</span><span>Manifest V3</span><span>Excel / CSV</span></div>
+          <div class="actions">
+            <a href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Chrome Web Store</a>
+            <a href="https://lisle2002.github.io/Parcel-Permit-Scout/">Website</a>
+            <a href="https://www.youtube.com/watch?v=x2QuopTnttM">Demo</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="kind">Research · UCF CAP6614</span>
+          <h3>Efficient LLM Serving on a T4</h3>
+          <p>Benchmarked vLLM and PagedAttention against standard Hugging Face inference on an NVIDIA Tesla T4: about 2.6&times; higher throughput and lower latency. Solo project with a full written report.</p>
+          <div class="tags"><span>Python</span><span>vLLM</span><span>PyTorch</span></div>
+          <div class="actions"><a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">Code &amp; report</a></div>
+        </article>
+        <article class="card">
+          <span class="kind">Open source · MIT</span>
+          <h3>Web Backbone</h3>
+          <p>39 reusable HTML, CSS and JavaScript components for building websites: maps, booking, navigation, media, metadata and more. Copy, configure, done. No build tools.</p>
+          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <div class="actions"><a href="https://github.com/Lisle2002/Web-Backbone">View on GitHub</a></div>
+        </article>
+        <article class="card">
+          <span class="kind">Python tool · Prototype</span>
+          <h3>Syllabus-to-Calendar Sync</h3>
+          <p>A command-line tracker that turns course deadlines into an .ics calendar file, with time zones, reminders and weekly repeats, ready for Google, Outlook or Apple Calendar.</p>
+          <div class="tags"><span>Python</span><span>iCalendar</span><span>CLI</span></div>
+          <div class="actions"><a href="https://github.com/Lisle2002/Syllabus-to-Calendar-Sync">View on GitHub</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Websites I've built</h2>
+      <div class="sites">
+        <div class="site">
+          <h3>Elements of Truth</h3>
+          <p>A ministry website for Southeastern University students, with a light and dark theme.</p>
+          <a href="https://lisle2002.github.io/Elements-Of-Truth-Chapel/">Visit site</a>
+        </div>
+        <div class="site">
+          <h3>3729 Gatewood Drive</h3>
+          <p>A property listing site with an interactive floor plan and a full photo gallery.</p>
+          <a href="https://lisle2002.github.io/3729-gatewood-drive/">Visit site</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="links">
+      <a class="btn" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">LinkedIn</a>
+      <a class="btn" href="https://github.com/Lisle2002">GitHub</a>
+      <a class="btn" href="https://www.youtube.com/@Lisle2002">YouTube</a>
+    </div>
+    <div>&copy; 2026 Nicholas Lisle</div>
+  </div>
+</footer>
+</body>
+</html>
