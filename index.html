@@ -3,206 +3,356 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicholas Lisle · Projects</title>
-<meta name="description" content="Nicholas Lisle builds Chrome extensions, Python tools and websites. Psychology graduate starting graduate study in cybersecurity at UCF.">
-<meta property="og:title" content="Nicholas Lisle · Projects">
-<meta property="og:description" content="Chrome extensions, Python tools and websites by Nicholas Lisle.">
+<title>Nicholas Lisle | Chrome extensions, research and secure-by-default tools</title>
+<meta name="description" content="Nicholas Lisle builds local-first Chrome extensions and Python tools. Two published extensions, a vLLM benchmark on a T4 GPU, and an open-source component library. Starting a cybersecurity graduate program at UCF in January 2027.">
+<meta property="og:title" content="Nicholas Lisle | Projects">
+<meta property="og:description" content="Local-first Chrome extensions, an LLM serving benchmark and open-source web components.">
 <meta property="og:url" content="https://lisle2002.github.io/">
+<meta name="color-scheme" content="dark light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --bg: #fbfbfa; --surface: #ffffff; --text: #1b1d21; --muted: #5d636d;
-    --line: #e4e5e8; --accent: #0f6e6a; --accent-soft: #e3f1f0;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111316; --surface: #181b1f; --text: #e9eaec; --muted: #9aa1ab;
-      --line: #2a2e34; --accent: #4fc2b8; --accent-soft: #16302e;
-    }
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  }
-  a { color: var(--accent); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
-  header.hero { padding: 88px 0 56px; border-bottom: 1px solid var(--line); }
-  .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 12px; }
-  h1 { font-size: clamp(36px, 6vw, 52px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -.02em; }
-  .lede { font-size: 19px; color: var(--muted); max-width: 640px; margin: 0 0 28px; }
-  .links { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-block; padding: 9px 16px; border-radius: 8px; font-size: 15px; font-weight: 600;
-    border: 1px solid var(--line); color: var(--text); background: var(--surface);
-  }
-  .btn:hover { border-color: var(--accent); text-decoration: none; }
-  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  @media (prefers-color-scheme: dark) { .btn.primary { color: #0b1514; } }
-  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
-  h2 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 24px; font-weight: 600; }
-  .about p { font-size: 17px; max-width: 680px; margin: 0 0 14px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-  .card {
-    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-    padding: 22px; display: flex; flex-direction: column;
-  }
-  .card.featured { border-top: 3px solid var(--accent); }
-  .kind { font-size: 12px; font-weight: 600; color: var(--accent); background: var(--accent-soft); border-radius: 999px; padding: 3px 10px; align-self: flex-start; margin-bottom: 12px; }
-  .card h3 { font-size: 19px; margin: 0 0 8px; letter-spacing: -.01em; }
-  .card p { margin: 0 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
-  .tags span { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 6px; padding: 2px 8px; }
-  .card .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 14px; font-weight: 600; }
-  .sites { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
-  .site { border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; background: var(--surface); }
-  .site h3 { font-size: 17px; margin: 0 0 4px; }
-  .site p { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
-  .site a { font-size: 14px; font-weight: 600; }
-  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px; }
-  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
-  .stat .num { display: block; font-size: 32px; font-weight: 700; letter-spacing: -.02em; color: var(--accent); line-height: 1.1; margin-bottom: 6px; }
-  .stat .label { color: var(--muted); font-size: 14px; }
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 6px 24px; padding: 18px 0; border-top: 1px solid var(--line); }
-  .timeline li:first-child { border-top: 0; padding-top: 0; }
-  .timeline .when { color: var(--muted); font-size: 14px; padding-top: 2px; }
-  .timeline h3 { font-size: 17px; margin: 0 0 2px; }
-  .timeline .where { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 6px; }
-  .timeline p { margin: 0; color: var(--muted); font-size: 15px; }
-  @media (max-width: 600px) { .timeline li { grid-template-columns: 1fr; } }
-  footer { padding: 40px 0 56px; color: var(--muted); font-size: 14px; }
-  footer .links { margin-bottom: 14px; }
-  footer .btn { font-size: 14px; padding: 7px 13px; }
+:root{--bg:#111316;--surface:#171a1e;--raised:#1d2126;--line:#2a2e34;--line-strong:#3a4048;--text:#e9eaec;--muted:#9aa1ab;--accent:#4fc2b8;--accent-soft:#16302e;--accent-ink:#0b1514;--dot:rgba(233,234,236,.07);--glow:rgba(79,194,184,.13)}
+@media (prefers-color-scheme:light){:root{--bg:#fbfbfa;--surface:#ffffff;--raised:#f4f5f4;--line:#e4e5e8;--line-strong:#cfd2d6;--text:#1b1d21;--muted:#5d636d;--accent:#0f6e6a;--accent-soft:#e3f1f0;--accent-ink:#ffffff;--dot:rgba(27,29,33,.07);--glow:rgba(15,110,106,.10)}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 "IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 90% 70% at 30% 0%,#000 10%,transparent 75%);mask-image:radial-gradient(ellipse 90% 70% at 30% 0%,#000 10%,transparent 75%)}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(900px 520px at 12% -8%,var(--glow),transparent 65%),radial-gradient(700px 480px at 100% 12%,var(--glow),transparent 60%)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",-apple-system,sans-serif;letter-spacing:-.01em;margin:0}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em}
+nav.top{position:sticky;top:0;z-index:20;backdrop-filter:saturate(140%) blur(12px);-webkit-backdrop-filter:saturate(140%) blur(12px);background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:60px}
+.brand{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:18px;color:var(--text)}
+.brand:hover{text-decoration:none}
+.navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks a{color:var(--muted);font-size:14px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap}
+.navlinks a:hover{color:var(--text);text-decoration:none;background:var(--raised)}
+.navlinks a.active{color:var(--text);background:var(--raised)}
+header.hero{padding:72px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.hero h1{font-size:clamp(38px,5vw,56px);line-height:1.05;font-weight:700;margin-bottom:22px;max-width:17ch}
+.lede{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 30px}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
+.door{display:block;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;color:var(--text);transition:border-color .15s}
+.door:hover{border-color:var(--accent);text-decoration:none}
+.door strong{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
+.door span{display:block;color:var(--muted);font-size:14px}
+.door em{display:inline-block;margin-top:8px;font-style:normal;color:var(--accent);font-weight:600;font-size:14px}
+.flow{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:22px;position:relative}
+.flow-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.flow-head h2{font-size:19px;font-weight:600}
+.seg{display:inline-flex;background:var(--raised);border:1px solid var(--line);border-radius:8px;padding:3px}
+.seg button{font:inherit;font-size:13px;font-weight:500;color:var(--muted);background:none;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--text);box-shadow:0 0 0 1px var(--line-strong)}
+.flow-body{display:grid;grid-template-columns:1fr 26px 1fr;gap:0;transition:opacity .18s ease}
+.flow-body.fading{opacity:0}
+.zone h3{font-family:"IBM Plex Sans",sans-serif;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 10px}
+.zone ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.zone li{font-size:14px;line-height:1.45;padding:9px 11px;border-radius:8px;background:var(--raised);border:1px solid var(--line)}
+.zone.inside{border:1.5px dashed var(--accent);border-radius:12px;padding:14px;background:color-mix(in srgb,var(--accent-soft) 45%,transparent)}
+.zone.outside{padding:14px 0 14px 4px}
+.boundary{position:relative}
+.boundary::before{content:"";position:absolute;top:22px;bottom:22px;left:50%;border-left:1.5px dashed var(--line-strong)}
+.boundary svg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--surface);color:var(--accent)}
+.none{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline;font-size:14px;color:var(--muted)}
+.none b{color:var(--text);font-weight:600;white-space:nowrap}
+.none s{color:var(--muted)}
+.proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent)}
+.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.metric{padding:22px 20px;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0;padding-left:0}
+.metric b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:34px;line-height:1.05;font-weight:700;color:var(--accent);margin-bottom:6px}
+.metric span{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+section.block{padding:76px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px;flex-wrap:wrap}
+.sec-head h2{font-size:32px;font-weight:700}
+.sec-head p{margin:0;color:var(--muted);max-width:52ch;font-size:15px}
+.sheet{position:relative;border:1px solid var(--line);background:var(--surface);border-radius:14px;margin-bottom:22px;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),var(--glow),transparent 70%)}
+.sheet:hover::before{opacity:1}
+.sheet-top{display:grid;grid-template-columns:1fr auto;gap:18px 28px;padding:26px 28px 22px;position:relative}
+.sheet-top h3{font-size:28px;font-weight:700;line-height:1.1}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);margin:8px 0 12px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.pitch{margin:0;font-size:17px;max-width:62ch}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-content:start;justify-content:flex-end;max-width:300px}
+.btn{display:inline-block;padding:8px 14px;border-radius:8px;font-size:14px;font-weight:600;border:1px solid var(--line-strong);color:var(--text);background:var(--surface);white-space:nowrap}
+.btn:hover{border-color:var(--accent);text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+dl.spec{margin:0;display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line);position:relative}
+dl.spec dt,dl.spec dd{padding:14px 0;border-bottom:1px solid var(--line);margin:0}
+dl.spec dt{padding-left:28px;font-weight:600;font-size:14px;color:var(--muted)}
+dl.spec dd{padding-right:28px;font-size:15px}
+dl.spec dt:nth-last-of-type(1),dl.spec dd:last-of-type{border-bottom:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 28px 20px;border-top:1px solid var(--line);background:var(--raised);position:relative}
+.chips small{font-size:13px;color:var(--muted);margin-right:4px}
+.chip{font-size:13px;border:1px solid var(--line-strong);border-radius:6px;padding:3px 9px;background:var(--surface)}
+.research{display:grid;grid-template-columns:1.15fr .85fr}
+.research dl.spec{border-top:0;border-right:1px solid var(--line)}
+.chart{padding:26px 28px;display:flex;flex-direction:column;gap:26px;justify-content:center}
+.chart h4{margin:0 0 12px;font-size:14px;font-weight:600}
+.chart h4 span{font-weight:400;color:var(--muted)}
+.bar{display:grid;grid-template-columns:96px 1fr auto;gap:12px;align-items:center;font-size:13px;margin-bottom:8px}
+.bar .track{height:12px;border-radius:3px;background:var(--raised);overflow:hidden}
+.bar .fill{height:100%;background:var(--line-strong);border-radius:3px}
+.bar.win .fill{background:var(--accent)}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums}
+.callout{font-family:"IBM Plex Sans Condensed",sans-serif;font-size:40px;font-weight:700;color:var(--accent);line-height:1}
+.callout + p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:240px 1fr auto;gap:24px;padding:20px 0;border-bottom:1px solid var(--line);align-items:start}
+.row h3{font-size:19px;font-weight:600}
+.row .kind{font-size:13px;color:var(--muted);margin-top:3px}
+.row p{margin:0;color:var(--muted);font-size:15px;max-width:62ch}
+.row .links{display:flex;gap:14px;font-size:14px;font-weight:600;white-space:nowrap}
+.standards{display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--line)}
+.std{padding:22px 28px 22px 0;border-bottom:1px solid var(--line)}
+.std:nth-child(even){padding:22px 0 22px 28px;border-left:1px solid var(--line)}
+.std h3{font-size:19px;font-weight:600;margin-bottom:6px}
+.std p{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.std .seen{font-size:13px;color:var(--muted)}
+.std .seen b{color:var(--text);font-weight:500}
+.timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.timeline li{display:grid;grid-template-columns:180px 1fr;gap:6px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
+.timeline .when{color:var(--muted);font-size:14px;padding-top:2px;font-variant-numeric:tabular-nums}
+.timeline h3{font-size:18px;font-weight:600}
+.timeline .where{color:var(--accent);font-weight:600;font-size:15px;margin:2px 0 4px}
+.timeline p{margin:0;color:var(--muted);font-size:15px}
+.contact{margin:76px 0 0;border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:34px 36px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.contact h2{font-size:30px;font-weight:700;margin-bottom:8px}
+.contact p{margin:0;color:var(--muted);max-width:58ch}
+.contact .actions{max-width:340px}
+footer{padding:44px 0 56px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:18px}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--text)}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.research{grid-template-columns:1fr}.research dl.spec{border-right:0;border-bottom:1px solid var(--line)}.proof .wrap{grid-template-columns:1fr 1fr}.metric:nth-child(3){border-left:0;padding-left:0}.metric{border-top:1px solid var(--line)}.metric:nth-child(-n+2){border-top:0}}
+@media (max-width:700px){.wrap{padding:0 20px}.navlinks{display:none}.doors{grid-template-columns:1fr}.flow-body{grid-template-columns:1fr}.boundary{height:26px}.boundary::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:1.5px dashed var(--line-strong)}.boundary svg{transform:translate(-50%,-50%) rotate(90deg)}.zone.outside{padding:4px 0 0}.sheet-top{grid-template-columns:1fr;padding:22px 20px}.actions{justify-content:flex-start;max-width:none}dl.spec{grid-template-columns:1fr}dl.spec dt{padding:14px 20px 0;border-bottom:0}dl.spec dd{padding:4px 20px 14px}.chips{padding:14px 20px}.row{grid-template-columns:1fr;gap:8px}.standards{grid-template-columns:1fr}.std,.std:nth-child(even){padding:20px 0;border-left:0}.timeline li{grid-template-columns:1fr}.contact{grid-template-columns:1fr;padding:26px 22px}.chart{padding:22px 20px}.sec-head h2{font-size:28px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
+.skip{position:absolute;left:-9999px;top:10px;z-index:50;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;font-weight:600}
+.skip:focus{left:16px}
 </style>
 </head>
 <body>
-<header class="hero">
+<a href="#work" class="skip">Skip to projects</a>
+<nav class="top" aria-label="Main">
   <div class="wrap">
-    <p class="eyebrow">Projects &amp; portfolio</p>
-    <h1>Nicholas Lisle</h1>
-    <p class="lede">I build practical tools that take tedious, repetitive work off people's plates: Chrome extensions, Python utilities and websites.</p>
-    <div class="links">
-      <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">LinkedIn</a>
-      <a class="btn" href="https://github.com/Lisle2002">GitHub</a>
-      <a class="btn" href="https://www.youtube.com/@Lisle2002">YouTube</a>
-      <a class="btn" href="https://x.com/SneketySnek">X</a>
+    <a class="brand" href="#top">Nicholas Lisle</a>
+    <div class="navlinks">
+      <a href="#work">Shipped work</a>
+      <a href="#research">Research</a>
+      <a href="#standards">How I build</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
     </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>I build browser tools that do the tedious work and keep your data on your machine.</h1>
+      <p class="lede">Two Chrome extensions in production, a GPU inference benchmark and an open-source component library. Psychology graduate from Southeastern University, starting a cybersecurity graduate program at UCF in January 2027.</p>
+      <div class="doors">
+        <a class="door" href="#work"><strong>Builders, land buyers and ops teams</strong><span>What the extensions do and what they've delivered.</span><em>See the extensions</em></a>
+        <a class="door" href="#standards"><strong>Security and engineering teams</strong><span>Data boundaries, permissions and benchmark method.</span><em>See how they're built</em></a>
+      </div>
+    </div>
+    <aside class="flow" aria-labelledby="flow-title">
+      <div class="flow-head">
+        <h2 id="flow-title">Where your data goes</h2>
+        <div class="seg" role="group" aria-label="Choose an extension">
+          <button type="button" data-app="pps" aria-pressed="true">Parcel Permit Scout</button>
+          <button type="button" data-app="ods" aria-pressed="false">Opening Day Scout</button>
+        </div>
+      </div>
+      <div class="flow-body" id="flow-body" aria-live="polite">
+        <div class="zone inside"><h3>Stays in your browser</h3><ul id="flow-in"><li>Your workbook, parcel readings and their history</li><li>Owner contacts and business findings</li><li>API keys, never written to backups or exports</li></ul></div>
+        <div class="boundary" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="zone outside"><h3>Leaves only when you start it</h3><ul id="flow-out"><li>Permit portals you add, one site at a time, through the browser's own prompt</li><li>Contact lookups and business registers, only when you press their button</li></ul></div>
+      </div>
+      <p class="none"><b>Sent to the developer:</b><span>nothing. No server, no analytics, no code loaded from the internet.</span></p>
+    </aside>
   </div>
 </header>
 
+<div class="proof" aria-label="Highlights">
+  <div class="wrap">
+    <div class="metric"><b>2</b><span>Chrome extensions live on the Chrome Web Store</span></div>
+    <div class="metric"><b>6</b><span>permit software systems read, across 7 counties and towns</span></div>
+    <div class="metric"><b>179</b><span>lots checked in one builder's Eagle County run</span></div>
+    <div class="metric"><b>2.6&times;</b><span>throughput with vLLM vs. Hugging Face on a T4 GPU</span></div>
+  </div>
+</div>
+
 <main>
-  <section aria-label="Highlights">
+  <section class="block" id="work">
     <div class="wrap">
-      <h2>Highlights</h2>
-      <div class="stats">
-        <div class="stat"><span class="num">2</span><span class="label">Chrome extensions published on the Chrome Web Store</span></div>
-        <div class="stat"><span class="num">7</span><span class="label">counties and towns supported by Parcel Permit Scout</span></div>
-        <div class="stat"><span class="num">179</span><span class="label">lots checked in one real builder's Eagle County run</span></div>
-        <div class="stat"><span class="num">2.6&times;</span><span class="label">LLM throughput gain measured in my UCF benchmark</span></div>
+      <div class="sec-head"><h2>Shipped work</h2><p>Both extensions are free, published, and built local-first: no account, no server and no tracking.</p></div>
+
+      <article class="sheet">
+        <div class="sheet-top">
+          <div>
+            <h3>Parcel Permit Scout</h3>
+            <div class="status"><i></i>Chrome extension, live since November 2026</div>
+            <p class="pitch">Turns a spreadsheet of lots into a call list. It checks every lot's building permits and inspections on its county's permit website, flags the lots with nothing on record, and helps you reach their owners.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Chrome Web Store</a>
+            <a class="btn" href="https://lisle2002.github.io/Parcel-Permit-Scout/">Website</a>
+            <a class="btn" href="https://www.youtube.com/watch?v=x2QuopTnttM">Demo video</a>
+            <a class="btn" href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html">Privacy policy</a>
+          </div>
+        </div>
+        <dl class="spec">
+          <dt>Problem</dt><dd>Builders and land buyers research permit history one lot at a time on county websites. A few hundred lots takes days by hand.</dd>
+          <dt>Constraint</dt><dd>Every county runs different permit software, some portals require the user's own sign-in, and a long list can run for more than an hour.</dd>
+          <dt>Architecture</dt><dd>A Manifest V3 extension with a reader for each permit system: Tyler EnerGov, Accela, ArcGIS, CentralSquare eTRAKiT, CityView and OpenGov. It works in the user's own tab and is read-only: a guard refuses anything that would submit, pay, schedule or change a record. Runs can pause and resume, and every reading is kept as history.</dd>
+          <dt>Proof</dt><dd>Live in 7 counties and towns across Colorado, Florida, North Carolina and Washington. One builder's run checked 179 lots in Eagle County, Colorado.</dd>
+        </dl>
+        <div class="chips"><small>Data and permissions</small><span class="chip">Site access one portal at a time</span><span class="chip">Read-only guard</span><span class="chip">Paid lookups ask first</span><span class="chip">API keys never exported</span><span class="chip">No CAPTCHA workarounds</span></div>
+      </article>
+
+      <article class="sheet">
+        <div class="sheet-top">
+          <div>
+            <h3>Opening Day Scout</h3>
+            <div class="status"><i></i>Chrome extension, live since December 2026</div>
+            <p class="pitch">Finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli">Chrome Web Store</a>
+            <a class="btn" href="https://lisle2002.github.io/Opening-Day-Scout/">Website</a>
+            <a class="btn" href="https://www.youtube.com/watch?v=EpSGUWGVLng">Demo video</a>
+            <a class="btn" href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html">Privacy policy</a>
+          </div>
+        </div>
+        <dl class="spec">
+          <dt>Problem</dt><dd>Popular campgrounds book out minutes after reservations open, and it's hard to tell which sites fit a specific RV or exactly when your dates release.</dd>
+          <dt>Constraint</dt><dd>Booking windows differ by campground and by state park system, Recreation.gov sometimes refuses direct requests, and site-size data isn't always complete.</dd>
+          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week) to avoid repeat requests. A refused request is retried from inside an open recreation.gov tab, the only site it ever scripts. A rules engine works out release times for Washington, Oregon, California and Florida state parks without scraping those systems.</dd>
+          <dt>Proof</dt><dd>Every site gets a rig-fit rating (Confirmed Fit, Likely or Verify Pad) with the exact detail to check. Reminders arrive as Chrome alerts, and trips sync to Google Calendar, Outlook or Apple iCloud.</dd>
+        </dl>
+        <div class="chips"><small>Data and permissions</small><span class="chip">Contacts only Recreation.gov, OpenStreetMap and your calendar</span><span class="chip">Calendar sign-ins stay local</span><span class="chip">Disconnect deletes tokens</span><span class="chip">No account or analytics</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="research">
+    <div class="wrap">
+      <div class="sec-head"><h2>Research</h2><p>UCF CAP6614 final project, completed solo: implementation, experiments, analysis and report.</p></div>
+      <article class="sheet">
+        <div class="sheet-top">
+          <div>
+            <h3>Efficient LLM serving on a T4</h3>
+            <div class="status"><i></i>Benchmark, May 2026</div>
+            <p class="pitch">How much does PagedAttention improve LLM serving on a small, memory-limited GPU? I compared vLLM with standard Hugging Face inference on the same model and hardware.</p>
+          </div>
+          <div class="actions">
+            <a class="btn primary" href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">Code and results</a>
+            <a class="btn" href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4/blob/main/final_report.pdf">Final report</a>
+          </div>
+        </div>
+        <div class="research">
+          <dl class="spec">
+            <dt>Setup</dt><dd>TinyLlama 1.1B Chat in FP16 on an NVIDIA Tesla T4 (Google Colab). 8 concurrent prompts, 100 new tokens each.</dd>
+            <dt>Method</dt><dd>Timing stops only after the GPU synchronizes. Peak VRAM is tracked, and memory is cleared between the two runs.</dd>
+            <dt>Why it works</dt><dd>PagedAttention splits the KV cache into fixed-size blocks, like virtual memory, which cuts fragmentation and allows larger batches.</dd>
+            <dt>Limits</dt><dd>A single run at one batch size on a small model. Results will vary with hardware and batch size.</dd>
+          </dl>
+          <div class="chart" aria-label="Benchmark results">
+            <div><div class="callout">2.6&times;</div><p>higher throughput, 62% lower latency</p></div>
+            <div>
+              <h4>Throughput <span>(tokens per second, higher is better)</span></h4>
+              <div class="bar"><span>Hugging Face</span><div class="track"><div class="fill" style="width:38.3%"></div></div><b>162.86</b></div>
+              <div class="bar win"><span>vLLM</span><div class="track"><div class="fill" style="width:100%"></div></div><b>425.28</b></div>
+            </div>
+            <div>
+              <h4>Batch latency <span>(seconds, lower is better)</span></h4>
+              <div class="bar"><span>Hugging Face</span><div class="track"><div class="fill" style="width:100%"></div></div><b>4.91</b></div>
+              <div class="bar win"><span>vLLM</span><div class="track"><div class="fill" style="width:38.3%"></div></div><b>1.88</b></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" id="open-source">
+    <div class="wrap">
+      <div class="sec-head"><h2>Open source and earlier work</h2></div>
+      <div class="rows">
+        <div class="row">
+          <div><h3>Web Backbone</h3><div class="kind">Component library, MIT license</div></div>
+          <p>39 copy-and-configure website components in plain HTML, CSS and JavaScript, with no build step. Includes accessible patterns (skip link, FAQ accordion, gallery lightbox), consent-gated analytics, and setup notes that keep server secrets out of browser code.</p>
+          <div class="links"><a href="https://github.com/Lisle2002/Web-Backbone">GitHub</a></div>
+        </div>
+        <div class="row">
+          <div><h3>Syllabus-to-Calendar Sync</h3><div class="kind">Python CLI, prototype</div></div>
+          <p>Stores course deadlines in JSON and exports a standard .ics file with time zones and reminders. Weekly repeats are written into the file itself, so they don't depend on each calendar app's repeat handling.</p>
+          <div class="links"><a href="https://github.com/Lisle2002/Syllabus-to-Calendar-Sync">GitHub</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="about">
+  <section class="block" id="sites">
     <div class="wrap">
-      <h2>About</h2>
-      <p>I graduated from Southeastern University in 2026 with a B.S. in Psychology. In January 2027, I will begin a graduate program in cybersecurity at the University of Central Florida.</p>
-      <p>Psychology taught me how people think: how they process information, make decisions and fit the details into a bigger picture. I apply that to every tool I build. I start with the people who will use it, anticipate how they will approach it, and design around what they actually need.</p>
-      <p>I work primarily in HTML, JavaScript and Python.</p>
-    </div>
-  </section>
-
-  <section id="projects">
-    <div class="wrap">
-      <h2>Featured projects</h2>
-      <div class="grid">
-        <article class="card featured">
-          <span class="kind">Chrome extension · Live since Dec 2026</span>
-          <h3>Opening Day Scout</h3>
-          <p>Finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar. Also tracks booking rules for Washington, Oregon, California and Florida state parks.</p>
-          <div class="tags"><span>JavaScript</span><span>Manifest V3</span><span>Calendar APIs</span></div>
-          <div class="actions">
-            <a href="https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli">Chrome Web Store</a>
-            <a href="https://lisle2002.github.io/Opening-Day-Scout/">Website</a>
-            <a href="https://www.youtube.com/watch?v=EpSGUWGVLng">Demo</a>
-          </div>
-        </article>
-        <article class="card featured">
-          <span class="kind">Chrome extension · Live since Nov 2026</span>
-          <h3>Parcel Permit Scout</h3>
-          <p>Checks the building permits and inspections for every lot in a spreadsheet on county and town permit portals, and builds a call list of lots with nothing on record. Works in 7 counties and towns across Colorado, Florida, North Carolina and Washington.</p>
-          <div class="tags"><span>JavaScript</span><span>Manifest V3</span><span>Excel / CSV</span></div>
-          <div class="actions">
-            <a href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Chrome Web Store</a>
-            <a href="https://lisle2002.github.io/Parcel-Permit-Scout/">Website</a>
-            <a href="https://www.youtube.com/watch?v=x2QuopTnttM">Demo</a>
-          </div>
-        </article>
-        <article class="card">
-          <span class="kind">Research · UCF CAP6614</span>
-          <h3>Efficient LLM Serving on a T4</h3>
-          <p>Benchmarked vLLM and PagedAttention against standard Hugging Face inference on an NVIDIA Tesla T4: about 2.6&times; higher throughput and lower latency. Solo project with a full written report.</p>
-          <div class="tags"><span>Python</span><span>vLLM</span><span>PyTorch</span></div>
-          <div class="actions"><a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">Code &amp; report</a></div>
-        </article>
-        <article class="card">
-          <span class="kind">Open source · MIT</span>
-          <h3>Web Backbone</h3>
-          <p>39 reusable HTML, CSS and JavaScript components for building websites: maps, booking, navigation, media, metadata and more. Copy, configure, done. No build tools.</p>
-          <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
-          <div class="actions"><a href="https://github.com/Lisle2002/Web-Backbone">View on GitHub</a></div>
-        </article>
-        <article class="card">
-          <span class="kind">Python tool · Prototype</span>
-          <h3>Syllabus-to-Calendar Sync</h3>
-          <p>A command-line tracker that turns course deadlines into an .ics calendar file, with time zones, reminders and weekly repeats, ready for Google, Outlook or Apple Calendar.</p>
-          <div class="tags"><span>Python</span><span>iCalendar</span><span>CLI</span></div>
-          <div class="actions"><a href="https://github.com/Lisle2002/Syllabus-to-Calendar-Sync">View on GitHub</a></div>
-        </article>
+      <div class="sec-head"><h2>Websites</h2><p>Designed and built from scratch, hosted on GitHub Pages.</p></div>
+      <div class="rows">
+        <div class="row">
+          <div><h3>Elements of Truth</h3><div class="kind">Ministry website</div></div>
+          <p>A single-page site for Southeastern University students, with section navigation, a light and dark theme that remembers your choice, and a contact form with a confirmation message.</p>
+          <div class="links"><a href="https://lisle2002.github.io/Elements-Of-Truth-Chapel/">Visit site</a></div>
+        </div>
+        <div class="row">
+          <div><h3>3729 Gatewood Drive</h3><div class="kind">Property listing</div></div>
+          <p>A listing site with an interactive floor plan (rotate and full-screen views), the appraisal area breakdown and a full photo gallery.</p>
+          <div class="links"><a href="https://lisle2002.github.io/3729-gatewood-drive/">Visit site</a></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section>
+  <section class="block" id="standards">
     <div class="wrap">
-      <h2>Experience &amp; education</h2>
+      <div class="sec-head"><h2>How I build</h2><p>The rules both extensions follow, and the habits I'm taking into cybersecurity.</p></div>
+      <div class="standards">
+        <div class="std"><h3>Local first</h3><p>Data lives in the browser's own extension storage. No developer server, no analytics and no code loaded from the internet.</p><div class="seen">Seen in <b>both extensions</b></div></div>
+        <div class="std"><h3>Least privilege</h3><p>Each extension asks only for what it needs. Parcel Permit Scout requests site access one portal at a time, Opening Day Scout is limited to the exact services it uses, and scripts run only where a feature needs them.</p><div class="seen">Seen in <b>both extensions</b></div></div>
+        <div class="std"><h3>Read-only and user-started</h3><p>Nothing reaches a site unless the user starts it. A guard blocks any action that would submit, pay or change a record, and paid lookups always ask first.</p><div class="seen">Seen in <b>Parcel Permit Scout</b></div></div>
+        <div class="std"><h3>Secrets stay put</h3><p>API keys are never written to backups, reports or exports. Calendar sign-ins stay in the browser, and Disconnect deletes the stored tokens.</p><div class="seen">Seen in <b>both extensions</b></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="sec-head"><h2>Experience and education</h2></div>
       <ul class="timeline">
-        <li>
-          <div class="when">Dec 2026 – present</div>
-          <div><h3>Creator &amp; Developer</h3><p class="where">Opening Day Scout</p><p>Designed, built and published a Chrome extension that helps RV owners and campers find sites that fit their rig and book the minute reservations open.</p></div>
-        </li>
-        <li>
-          <div class="when">Oct 2026 – present</div>
-          <div><h3>Creator &amp; Developer</h3><p class="where">Parcel Permit Scout</p><p>Designed, built and published a Chrome extension that researches permits and inspections for builders, developers, land buyers and agents, and helps them reach lot owners.</p></div>
-        </li>
-        <li>
-          <div class="when">Starting Jan 2027</div>
-          <div><h3>Graduate program in cybersecurity</h3><p class="where">University of Central Florida</p></div>
-        </li>
-        <li>
-          <div class="when">2026</div>
-          <div><h3>B.S. in Psychology</h3><p class="where">Southeastern University</p></div>
-        </li>
+        <li><div class="when">Dec 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Opening Day Scout</p><p>Designed, built and published a Chrome extension that helps RV owners and campers find sites that fit their rig and book the minute reservations open.</p></div></li>
+        <li><div class="when">Oct 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Parcel Permit Scout</p><p>Designed, built and published a Chrome extension that researches permits and inspections for builders, developers, land buyers and agents, and helps them reach lot owners.</p></div></li>
+        <li><div class="when">Starting Jan 2027</div><div><h3>Graduate program in cybersecurity</h3><p class="where">University of Central Florida</p></div></li>
+        <li><div class="when">2026</div><div><h3>B.S. in Psychology</h3><p class="where">Southeastern University</p></div></li>
       </ul>
     </div>
   </section>
 
-  <section>
+  <section id="contact">
     <div class="wrap">
-      <h2>Websites I've built</h2>
-      <div class="sites">
-        <div class="site">
-          <h3>Elements of Truth</h3>
-          <p>A ministry website for Southeastern University students, with a light and dark theme.</p>
-          <a href="https://lisle2002.github.io/Elements-Of-Truth-Chapel/">Visit site</a>
-        </div>
-        <div class="site">
-          <h3>3729 Gatewood Drive</h3>
-          <p>A property listing site with an interactive floor plan and a full photo gallery.</p>
-          <a href="https://lisle2002.github.io/3729-gatewood-drive/">Visit site</a>
+      <div class="contact">
+        <div><h2>Get in touch</h2><p>For work, research or collaboration, message me on LinkedIn. For help with an extension or a feature request, open an issue on its GitHub page.</p></div>
+        <div class="actions">
+          <a class="btn primary" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">Message me on LinkedIn</a>
+          <a class="btn" href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new/choose">Parcel Permit Scout support</a>
+          <a class="btn" href="https://github.com/Lisle2002/Opening-Day-Scout/issues/new/choose">Opening Day Scout support</a>
         </div>
       </div>
     </div>
@@ -211,14 +361,59 @@
 
 <footer>
   <div class="wrap">
-    <div class="links">
-      <a class="btn" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">LinkedIn</a>
-      <a class="btn" href="https://github.com/Lisle2002">GitHub</a>
-      <a class="btn" href="https://www.youtube.com/@Lisle2002">YouTube</a>
-      <a class="btn" href="https://x.com/SneketySnek">X</a>
-    </div>
     <div>&copy; 2026 Nicholas Lisle</div>
+    <nav aria-label="Profiles"><a href="https://github.com/Lisle2002">GitHub</a><a href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">LinkedIn</a><a href="https://www.youtube.com/@Lisle2002">YouTube</a><a href="https://x.com/SneketySnek">X</a></nav>
   </div>
 </footer>
+<script>
+(function(){
+  var data = {
+    pps: {
+      inside: ["Your workbook, parcel readings and their history", "Owner contacts and business findings", "API keys, never written to backups or exports"],
+      outside: ["Permit portals you add, one site at a time, through the browser's own prompt", "Contact lookups and business registers, only when you press their button"]
+    },
+    ods: {
+      inside: ["Searches, watchlist and favorite parks", "Calendar sign-ins, deleted when you disconnect", "A campground cache that expires on its own"],
+      outside: ["<span class=\"mono\">recreation.gov</span> for campgrounds and availability", "<span class=\"mono\">nominatim.openstreetmap.org</span> to find the place you search", "Google Calendar, Outlook or iCloud, only if you connect one"]
+    }
+  };
+  var body = document.getElementById("flow-body");
+  var inList = document.getElementById("flow-in");
+  var outList = document.getElementById("flow-out");
+  var buttons = document.querySelectorAll(".seg button");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function fill(list, items){ list.innerHTML = items.map(function(t){ return "<li>" + t + "</li>"; }).join(""); }
+  function show(key){
+    buttons.forEach(function(b){ b.setAttribute("aria-pressed", b.getAttribute("data-app") === key ? "true" : "false"); });
+    var swap = function(){ fill(inList, data[key].inside); fill(outList, data[key].outside); body.classList.remove("fading"); };
+    if (reduce) { swap(); return; }
+    body.classList.add("fading");
+    setTimeout(swap, 180);
+  }
+  buttons.forEach(function(b){ b.addEventListener("click", function(){ if (b.getAttribute("aria-pressed") !== "true") show(b.getAttribute("data-app")); }); });
+
+  document.querySelectorAll(".sheet").forEach(function(s){
+    s.addEventListener("pointermove", function(e){
+      var r = s.getBoundingClientRect();
+      s.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      s.style.setProperty("--my", (e.clientY - r.top) + "px");
+    });
+  });
+
+  var links = {};
+  document.querySelectorAll(".navlinks a").forEach(function(a){ links[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (en.isIntersecting && links[en.target.id]) {
+          Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); });
+          links[en.target.id].classList.add("active");
+        }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(links).forEach(function(id){ var el = document.getElementById(id); if (el) io.observe(el); });
+  }
+})();
+</script>
 </body>
 </html>
