@@ -116,6 +116,8 @@ dl.spec dt:nth-last-of-type(1),dl.spec dd:last-of-type{border-bottom:0}
 .std:nth-child(even){padding:22px 0 22px 28px;border-left:1px solid var(--line)}
 .std h3{font-size:19px;font-weight:600;margin-bottom:6px}
 .std p{margin:0 0 8px;font-size:15px;color:var(--muted)}
+.std p.how b{color:var(--text);font-weight:600;margin-right:4px}
+.std p.how:last-child{margin-bottom:0}
 .std .seen{font-size:13px;color:var(--muted)}
 .std .seen b{color:var(--text);font-weight:500}
 .timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
@@ -148,7 +150,7 @@ footer a:hover{color:var(--text)}
     <div class="navlinks">
       <a href="#work">Shipped work</a>
       <a href="#research">Research</a>
-      <a href="#standards">How I build</a>
+      <a href="#how-i-build">How I build</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
@@ -162,7 +164,7 @@ footer a:hover{color:var(--text)}
       <p class="lede">Two Chrome extensions in production, a GPU inference benchmark and an open-source component library. Psychology graduate from Southeastern University, starting a cybersecurity graduate program at UCF in January 2027.</p>
       <div class="doors">
         <a class="door" href="#work"><strong>Builders, land buyers and ops teams</strong><span>What the extensions do and what they've delivered.</span><em>See the extensions</em></a>
-        <a class="door" href="#standards"><strong>Security and engineering teams</strong><span>Data boundaries, permissions and benchmark method.</span><em>See how they're built</em></a>
+        <a class="door" href="#how-i-build"><strong>Security and engineering teams</strong><span>Data boundaries, permissions and benchmark method.</span><em>See how they're built</em></a>
       </div>
     </div>
     <aside class="flow" aria-labelledby="flow-title">
@@ -174,7 +176,7 @@ footer a:hover{color:var(--text)}
         </div>
       </div>
       <div class="flow-body" id="flow-body" aria-live="polite">
-        <div class="zone inside"><h3>Stays in your browser</h3><ul id="flow-in"><li>Your workbook, parcel readings and their history</li><li>Owner contacts and business findings</li><li>API keys, never written to backups or exports</li></ul></div>
+        <div class="zone inside"><h3>Stays in your browser</h3><ul id="flow-in"><li>Your workbook, parcel readings and their history</li><li>Owner contacts and business findings</li><li>API keys for the contact services you choose to use</li></ul></div>
         <div class="boundary" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="zone outside"><h3>Leaves only when you start it</h3><ul id="flow-out"><li>Permit portals you add, one site at a time, through the browser's own prompt</li><li>Contact lookups and business registers, only when you press their button</li></ul></div>
       </div>
@@ -237,7 +239,7 @@ footer a:hover{color:var(--text)}
         <dl class="spec">
           <dt>Problem</dt><dd>Popular campgrounds book out minutes after reservations open, and it's hard to tell which sites fit a specific RV or exactly when your dates release.</dd>
           <dt>Constraint</dt><dd>Booking windows differ by campground and by state park system, Recreation.gov sometimes refuses direct requests, and site-size data isn't always complete.</dd>
-          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week) to avoid repeat requests. A refused request is retried from inside an open recreation.gov tab, the only site it ever scripts. A rules engine works out release times for Washington, Oregon, California and Florida state parks without scraping those systems.</dd>
+          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week) to avoid repeat requests. A refused request is retried from inside an open Recreation.gov tab, the only site it ever scripts. A rules engine works out release times for Washington, Oregon, California and Florida state parks without scraping those systems.</dd>
           <dt>Proof</dt><dd>Every site gets a rig-fit rating (Confirmed Fit, Likely or Verify Pad) with the exact detail to check. Reminders arrive as Chrome alerts, and trips sync to Google Calendar, Outlook or Apple iCloud.</dd>
         </dl>
         <div class="chips"><small>Data and permissions</small><span class="chip">Contacts only Recreation.gov, OpenStreetMap and your calendar</span><span class="chip">Calendar sign-ins stay local</span><span class="chip">Disconnect deletes tokens</span><span class="chip">No account or analytics</span></div>
@@ -321,14 +323,16 @@ footer a:hover{color:var(--text)}
     </div>
   </section>
 
-  <section class="block" id="standards">
+  <section class="block" id="how-i-build">
     <div class="wrap">
-      <div class="sec-head"><h2>How I build</h2><p>The rules both extensions follow, and the habits I'm taking into cybersecurity.</p></div>
+      <div class="sec-head"><h2>How I build</h2><p>The rules that have to stay true as I add portals and features, how each one is enforced, and where you can check it.</p></div>
       <div class="standards">
-        <div class="std"><h3>Local first</h3><p>Data lives in the browser's own extension storage. No developer server, no analytics and no code loaded from the internet.</p><div class="seen">Seen in <b>both extensions</b></div></div>
-        <div class="std"><h3>Least privilege</h3><p>Each extension asks only for what it needs. Parcel Permit Scout requests site access one portal at a time, Opening Day Scout is limited to the exact services it uses, and scripts run only where a feature needs them.</p><div class="seen">Seen in <b>both extensions</b></div></div>
-        <div class="std"><h3>Read-only and user-started</h3><p>Nothing reaches a site unless the user starts it. A guard blocks any action that would submit, pay or change a record, and paid lookups always ask first.</p><div class="seen">Seen in <b>Parcel Permit Scout</b></div></div>
-        <div class="std"><h3>Secrets stay put</h3><p>API keys are never written to backups, reports or exports. Calendar sign-ins stay in the browser, and Disconnect deletes the stored tokens.</p><div class="seen">Seen in <b>both extensions</b></div></div>
+        <div class="std"><h3>Read-only on permit portals</h3><p class="how"><b>Enforced by</b> a guard in Parcel Permit Scout's page reader that refuses any action that would submit, apply, pay, schedule or change a record.</p><p class="how"><b>Checked by</b> validating releases against reference parcels whose permit history is already known.</p></div>
+        <div class="std"><h3>Access one site at a time</h3><p class="how"><b>Enforced by</b> the manifest. Parcel Permit Scout ships with one built-in portal, and every other site is an optional permission the browser asks for when you add it. Opening Day Scout can reach only the services it lists.</p><p class="how"><b>Check it</b> in the permission tables for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#permissions">Parcel Permit Scout</a> and <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#permissions">Opening Day Scout</a>. Every update also passes Chrome Web Store review.</p></div>
+        <div class="std"><h3>Nothing runs until you start it</h3><p class="how"><b>Enforced by</b> loading the page reader only when you start a check, asking before every paid lookup, and scripting Recreation.gov only to retry a refused request. It never answers robot checks, and on portals that need a sign-in, you sign in yourself.</p><p class="how"><b>Check it</b> in the <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#leaves">data-sharing section</a> of the privacy policy and the portal table in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p></div>
+        <div class="std"><h3>New portals can't break old ones</h3><p class="how"><b>Enforced by</b> a separate reader for each permit system, and a short pilot in your browser before a new county runs a full check. Every reading is kept as history, so a change in results is visible instead of silent.</p><p class="how"><b>Check it</b> in the list of supported places and software in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p></div>
+        <div class="std"><h3>Secrets never leave storage</h3><p class="how"><b>Enforced by</b> building backups, problem reports and exports without API keys. Disconnecting a calendar deletes its stored token and revokes Google access.</p><p class="how"><b>Check it</b> in what stays local for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#local">Parcel Permit Scout</a> and the data controls for <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#control">Opening Day Scout</a>.</p></div>
+        <div class="std"><h3>Measurements are reproducible</h3><p class="how"><b>Enforced by</b> publishing the benchmark script, its dependencies, the raw output and the Colab run with every result, along with its limits.</p><p class="how"><b>Check it</b> in the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4/blob/main/results-benchmark_output.txt">raw benchmark output</a> and the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">repository</a>.</p></div>
       </div>
     </div>
   </section>
@@ -369,11 +373,11 @@ footer a:hover{color:var(--text)}
 (function(){
   var data = {
     pps: {
-      inside: ["Your workbook, parcel readings and their history", "Owner contacts and business findings", "API keys, never written to backups or exports"],
+      inside: ["Your workbook, parcel readings and their history", "Owner contacts and business findings", "API keys for the contact services you choose to use"],
       outside: ["Permit portals you add, one site at a time, through the browser's own prompt", "Contact lookups and business registers, only when you press their button"]
     },
     ods: {
-      inside: ["Searches, watchlist and favorite parks", "Calendar sign-ins, deleted when you disconnect", "A campground cache that expires on its own"],
+      inside: ["Searches, watchlist and favorite parks", "Sign-ins for the calendar you connect", "A campground cache that expires on its own"],
       outside: ["<span class=\"mono\">recreation.gov</span> for campgrounds and availability", "<span class=\"mono\">nominatim.openstreetmap.org</span> to find the place you search", "Google Calendar, Outlook or iCloud, only if you connect one"]
     }
   };
