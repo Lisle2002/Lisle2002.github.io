@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicholas Lisle | Chrome extensions, research and secure-by-default tools</title>
+<title>Nicholas Lisle | Chrome extensions, research, and secure-by-default tools</title>
 <meta name="description" content="Nicholas Lisle builds local-first Chrome extensions and Python tools. Two published extensions, a vLLM benchmark on a T4 GPU, and an open-source component library. Starting a cybersecurity graduate program at UCF in January 2027.">
 <meta property="og:title" content="Nicholas Lisle | Projects">
-<meta property="og:description" content="Local-first Chrome extensions, an LLM serving benchmark and open-source web components.">
+<meta property="og:description" content="Local-first Chrome extensions, an LLM serving benchmark, and open-source web components.">
 <meta property="og:url" content="https://lisle2002.github.io/">
 <meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -161,10 +161,10 @@ footer a:hover{color:var(--text)}
   <div class="wrap hero-grid">
     <div>
       <h1>I build browser tools that do the tedious work and keep your data on your machine.</h1>
-      <p class="lede">Two Chrome extensions in production, a GPU inference benchmark and an open-source component library. Psychology graduate from Southeastern University, starting a cybersecurity graduate program at UCF in January 2027.</p>
+      <p class="lede">Two Chrome extensions in production, a GPU inference benchmark, and an open-source component library. Psychology graduate from Southeastern University, starting a cybersecurity graduate program at UCF in January 2027.</p>
       <div class="doors">
-        <a class="door" href="#work"><strong>Builders, land buyers and ops teams</strong><span>What the extensions do and what they've delivered.</span><em>See the extensions</em></a>
-        <a class="door" href="#how-i-build"><strong>Security and engineering teams</strong><span>Data boundaries, permissions and benchmark method.</span><em>See how they're built</em></a>
+        <a class="door" href="#work"><strong>Builders, land buyers, and ops teams</strong><span>What the extensions do and what they've delivered.</span><em>See the extensions</em></a>
+        <a class="door" href="#how-i-build"><strong>Security and engineering teams</strong><span>Data boundaries, permissions, and benchmark method.</span><em>See how they're built</em></a>
       </div>
     </div>
     <aside class="flow" aria-labelledby="flow-title">
@@ -176,11 +176,11 @@ footer a:hover{color:var(--text)}
         </div>
       </div>
       <div class="flow-body" id="flow-body" aria-live="polite">
-        <div class="zone inside"><h3>Stays in your browser</h3><ul id="flow-in"><li>Your workbook, parcel readings and their history</li><li>Owner contacts and business findings</li><li>API keys for the contact services you choose to use</li></ul></div>
+        <div class="zone inside"><h3>Stays in your browser</h3><ul id="flow-in"><li>Your workbook, parcel readings, and their history</li><li>Owner contacts and business findings</li><li>API keys for the contact services you choose to use</li></ul></div>
         <div class="boundary" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M6 4l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <div class="zone outside"><h3>Leaves only when you start it</h3><ul id="flow-out"><li>Permit portals you add, one site at a time, through the browser's own prompt</li><li>Contact lookups and business registers, only when you press their button</li></ul></div>
       </div>
-      <p class="none"><b>Sent to the developer:</b><span>nothing. No server, no analytics, no code loaded from the internet.</span></p>
+      <p class="none"><b>Sent to the developer:</b> <span>Nothing. No server, no analytics, no code loaded from the internet.</span></p>
     </aside>
   </div>
 </header>
@@ -197,14 +197,14 @@ footer a:hover{color:var(--text)}
 <main>
   <section class="block" id="work">
     <div class="wrap">
-      <div class="sec-head"><h2>Shipped work</h2><p>Both extensions are free, published, and built local-first: no account, no server and no tracking.</p></div>
+      <div class="sec-head"><h2>Shipped work</h2><p>Both extensions are free, published, and built local-first: no account, no server, and no tracking.</p></div>
 
       <article class="sheet">
         <div class="sheet-top">
           <div>
             <h3>Parcel Permit Scout</h3>
             <div class="status"><i></i>Chrome extension, live since November 2026</div>
-            <p class="pitch">Turns a spreadsheet of lots into a call list. It checks every lot's building permits and inspections on its county's permit website, flags the lots with nothing on record, and helps you reach their owners.</p>
+            <p class="pitch">Turns a spreadsheet of lots into a call list. It checks every lot's building permits and inspections on the county's permit website, flags lots with nothing on record, and helps you reach their owners.</p>
           </div>
           <div class="actions">
             <a class="btn primary" href="https://chromewebstore.google.com/detail/imjobmedkffhnebdkklgjccndaiacgoi">Chrome Web Store</a>
@@ -216,8 +216,8 @@ footer a:hover{color:var(--text)}
         <dl class="spec">
           <dt>Problem</dt><dd>Builders and land buyers research permit history one lot at a time on county websites. A few hundred lots takes days by hand.</dd>
           <dt>Constraint</dt><dd>Every county runs different permit software, some portals require the user's own sign-in, and a long list can run for more than an hour.</dd>
-          <dt>Architecture</dt><dd>A Manifest V3 extension with a reader for each permit system: Tyler EnerGov, Accela, ArcGIS, CentralSquare eTRAKiT, CityView and OpenGov. It works in the user's own tab and is read-only: a guard refuses anything that would submit, pay, schedule or change a record. Runs can pause and resume, and every reading is kept as history.</dd>
-          <dt>Proof</dt><dd>Live in 7 counties and towns across Colorado, Florida, North Carolina and Washington. One builder's run checked 179 lots in Eagle County, Colorado.</dd>
+          <dt>Architecture</dt><dd>A Manifest V3 extension with a reader for each permit system: Tyler EnerGov, Accela, ArcGIS, CentralSquare eTRAKiT, CityView, and OpenGov. It works in the user's own tab and is read-only: a guard refuses anything that would submit, pay, schedule, or change a record. Runs can pause and resume, and every reading is kept as history.</dd>
+          <dt>Proof</dt><dd>Live in 7 counties and towns across Colorado, Florida, North Carolina, and Washington. One builder's run checked 179 lots in Eagle County, Colorado.</dd>
         </dl>
         <div class="chips"><small>Data and permissions</small><span class="chip">Site access one portal at a time</span><span class="chip">Read-only guard</span><span class="chip">Paid lookups ask first</span><span class="chip">API keys never exported</span><span class="chip">No CAPTCHA workarounds</span></div>
       </article>
@@ -227,7 +227,7 @@ footer a:hover{color:var(--text)}
           <div>
             <h3>Opening Day Scout</h3>
             <div class="status"><i></i>Chrome extension, live since December 2026</div>
-            <p class="pitch">Finds Recreation.gov campsites that fit your rig, dates and hookups, counts you down to the minute booking opens, and puts the trip in your calendar.</p>
+            <p class="pitch">Finds Recreation.gov campsites that fit your rig, dates, and hookups, counts you down to the minute booking opens, and puts the trip in your calendar.</p>
           </div>
           <div class="actions">
             <a class="btn primary" href="https://chromewebstore.google.com/detail/nibaknjaimcioehbgfojjnelieinpcli">Chrome Web Store</a>
@@ -239,17 +239,17 @@ footer a:hover{color:var(--text)}
         <dl class="spec">
           <dt>Problem</dt><dd>Popular campgrounds book out minutes after reservations open, and it's hard to tell which sites fit a specific RV or exactly when your dates release.</dd>
           <dt>Constraint</dt><dd>Booking windows differ by campground and by state park system, Recreation.gov sometimes refuses direct requests, and site-size data isn't always complete.</dd>
-          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week) to avoid repeat requests. A refused request is retried from inside an open Recreation.gov tab, the only site it ever scripts. A rules engine works out release times for Washington, Oregon, California and Florida state parks without scraping those systems.</dd>
-          <dt>Proof</dt><dd>Every site gets a rig-fit rating (Confirmed Fit, Likely or Verify Pad) with the exact detail to check. Reminders arrive as Chrome alerts, and trips sync to Google Calendar, Outlook or Apple iCloud.</dd>
+          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week) to avoid repeat requests. If a request is refused, it retries from an open Recreation.gov tab—the only site it ever scripts. A rules engine works out release times for Washington, Oregon, California, and Florida state parks without scraping those systems.</dd>
+          <dt>Proof</dt><dd>Every site gets a rig-fit rating (Confirmed Fit, Likely, or Verify Pad) with the exact detail to check. Reminders arrive as Chrome alerts, and trips sync to Google Calendar, Outlook, or Apple iCloud.</dd>
         </dl>
-        <div class="chips"><small>Data and permissions</small><span class="chip">Contacts only Recreation.gov, OpenStreetMap and your calendar</span><span class="chip">Calendar sign-ins stay local</span><span class="chip">Disconnect deletes tokens</span><span class="chip">No account or analytics</span></div>
+        <div class="chips"><small>Data and permissions</small><span class="chip">Contacts only Recreation.gov, OpenStreetMap, and your calendar</span><span class="chip">Calendar sign-ins stay local</span><span class="chip">Disconnect deletes tokens</span><span class="chip">No account or analytics</span></div>
       </article>
     </div>
   </section>
 
   <section class="block" id="research">
     <div class="wrap">
-      <div class="sec-head"><h2>Research</h2><p>UCF CAP6614 final project, completed solo: implementation, experiments, analysis and report.</p></div>
+      <div class="sec-head"><h2>Research</h2><p>UCF CAP6614 final project, completed solo: implementation, experiments, analysis, and report.</p></div>
       <article class="sheet">
         <div class="sheet-top">
           <div>
@@ -293,7 +293,7 @@ footer a:hover{color:var(--text)}
       <div class="rows">
         <div class="row">
           <div><h3>Web Backbone</h3><div class="kind">Component library, MIT license</div></div>
-          <p>39 copy-and-configure website components in plain HTML, CSS and JavaScript, with no build step. Includes accessible patterns (skip link, FAQ accordion, gallery lightbox), consent-gated analytics, and setup notes that keep server secrets out of browser code.</p>
+          <p>39 copy-and-configure website components in plain HTML, CSS, and JavaScript, with no build step. Includes accessible patterns (skip link, FAQ accordion, gallery lightbox), consent-gated analytics, and setup notes that keep server secrets out of browser code.</p>
           <div class="links"><a href="https://github.com/Lisle2002/Web-Backbone">GitHub</a></div>
         </div>
         <div class="row">
@@ -316,7 +316,7 @@ footer a:hover{color:var(--text)}
         </div>
         <div class="row">
           <div><h3>3729 Gatewood Drive</h3><div class="kind">Property listing</div></div>
-          <p>A listing site with an interactive floor plan (rotate and full-screen views), the appraisal area breakdown and a full photo gallery.</p>
+          <p>A listing site with an interactive floor plan (rotate and full-screen views), the appraisal area breakdown, and a full photo gallery.</p>
           <div class="links"><a href="https://lisle2002.github.io/3729-gatewood-drive/">Visit site</a></div>
         </div>
       </div>
@@ -324,15 +324,16 @@ footer a:hover{color:var(--text)}
   </section>
 
   <section class="block" id="how-i-build">
+    <span id="standards" aria-hidden="true"></span>
     <div class="wrap">
-      <div class="sec-head"><h2>How I build</h2><p>The rules that have to stay true as I add portals and features, how each one is enforced, and where you can check it.</p></div>
+      <div class="sec-head"><h2>How I build</h2><p>Rules that must hold as I add portals and features, how each is enforced, and where to verify them.</p></div>
       <div class="standards">
-        <div class="std"><h3>Read-only on permit portals</h3><p class="how"><b>Enforced by</b> a guard in Parcel Permit Scout's page reader that refuses any action that would submit, apply, pay, schedule or change a record.</p><p class="how"><b>Checked by</b> validating releases against reference parcels whose permit history is already known.</p></div>
+        <div class="std"><h3>Read-only on permit portals</h3><p class="how"><b>Enforced by</b> a guard in Parcel Permit Scout's page reader that refuses any action that would submit, apply, pay, schedule, or change a record.</p><p class="how"><b>Checked by</b> validating releases against reference parcels with known permit history.</p></div>
         <div class="std"><h3>Access one site at a time</h3><p class="how"><b>Enforced by</b> the manifest. Parcel Permit Scout ships with one built-in portal, and every other site is an optional permission the browser asks for when you add it. Opening Day Scout can reach only the services it lists.</p><p class="how"><b>Check it</b> in the permission tables for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#permissions">Parcel Permit Scout</a> and <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#permissions">Opening Day Scout</a>. Every update also passes Chrome Web Store review.</p></div>
         <div class="std"><h3>Nothing runs until you start it</h3><p class="how"><b>Enforced by</b> loading the page reader only when you start a check, asking before every paid lookup, and scripting Recreation.gov only to retry a refused request. It never answers robot checks, and on portals that need a sign-in, you sign in yourself.</p><p class="how"><b>Check it</b> in the <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#leaves">data-sharing section</a> of the privacy policy and the portal table in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p></div>
         <div class="std"><h3>New portals can't break old ones</h3><p class="how"><b>Enforced by</b> a separate reader for each permit system, and a short pilot in your browser before a new county runs a full check. Every reading is kept as history, so a change in results is visible instead of silent.</p><p class="how"><b>Check it</b> in the list of supported places and software in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p></div>
-        <div class="std"><h3>Secrets never leave storage</h3><p class="how"><b>Enforced by</b> building backups, problem reports and exports without API keys. Disconnecting a calendar deletes its stored token and revokes Google access.</p><p class="how"><b>Check it</b> in what stays local for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#local">Parcel Permit Scout</a> and the data controls for <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#control">Opening Day Scout</a>.</p></div>
-        <div class="std"><h3>Measurements are reproducible</h3><p class="how"><b>Enforced by</b> publishing the benchmark script, its dependencies, the raw output and the Colab run with every result, along with its limits.</p><p class="how"><b>Check it</b> in the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4/blob/main/results-benchmark_output.txt">raw benchmark output</a> and the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">repository</a>.</p></div>
+        <div class="std"><h3>Secrets never leave storage</h3><p class="how"><b>Enforced by</b> building backups, problem reports, and exports without API keys. Disconnecting a calendar deletes its stored token and revokes Google access.</p><p class="how"><b>Check it</b> in what stays local for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#local">Parcel Permit Scout</a> and the data controls for <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#control">Opening Day Scout</a>.</p></div>
+        <div class="std"><h3>Measurements are reproducible</h3><p class="how"><b>Enforced by</b> publishing the benchmark script, its dependencies, the raw output, and the Colab run with every result, along with its limits.</p><p class="how"><b>Check it</b> in the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4/blob/main/results-benchmark_output.txt">raw benchmark output</a> and the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">repository</a>.</p></div>
       </div>
     </div>
   </section>
@@ -341,8 +342,8 @@ footer a:hover{color:var(--text)}
     <div class="wrap">
       <div class="sec-head"><h2>Experience and education</h2></div>
       <ul class="timeline">
-        <li><div class="when">Dec 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Opening Day Scout</p><p>Designed, built and published a Chrome extension that helps RV owners and campers find sites that fit their rig and book the minute reservations open.</p></div></li>
-        <li><div class="when">Oct 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Parcel Permit Scout</p><p>Designed, built and published a Chrome extension that researches permits and inspections for builders, developers, land buyers and agents, and helps them reach lot owners.</p></div></li>
+        <li><div class="when">Dec 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Opening Day Scout</p><p>Designed, built, and published a Chrome extension that helps RV owners and campers find sites that fit their rig and book the minute reservations open.</p></div></li>
+        <li><div class="when">Oct 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Parcel Permit Scout</p><p>Designed, built, and published a Chrome extension that researches permits and inspections for builders, developers, land buyers, and agents, and helps them reach lot owners.</p></div></li>
         <li><div class="when">Starting Jan 2027</div><div><h3>Graduate program in cybersecurity</h3><p class="where">University of Central Florida</p></div></li>
         <li><div class="when">2026</div><div><h3>B.S. in Psychology</h3><p class="where">Southeastern University</p></div></li>
       </ul>
@@ -352,7 +353,7 @@ footer a:hover{color:var(--text)}
   <section id="contact">
     <div class="wrap">
       <div class="contact">
-        <div><h2>Get in touch</h2><p>For work, research or collaboration, message me on LinkedIn. For help with an extension or a feature request, open an issue on its GitHub page.</p></div>
+        <div><h2>Get in touch</h2><p>For work, research, or collaboration, message me on LinkedIn. For help with an extension or a feature request, open an issue on its GitHub page.</p></div>
         <div class="actions">
           <a class="btn primary" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">Message me on LinkedIn</a>
           <a class="btn" href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new/choose">Parcel Permit Scout support</a>
@@ -373,11 +374,11 @@ footer a:hover{color:var(--text)}
 (function(){
   var data = {
     pps: {
-      inside: ["Your workbook, parcel readings and their history", "Owner contacts and business findings", "API keys for the contact services you choose to use"],
+      inside: ["Your workbook, parcel readings, and their history", "Owner contacts and business findings", "API keys for the contact services you choose to use"],
       outside: ["Permit portals you add, one site at a time, through the browser's own prompt", "Contact lookups and business registers, only when you press their button"]
     },
     ods: {
-      inside: ["Searches, watchlist and favorite parks", "Sign-ins for the calendar you connect", "A campground cache that expires on its own"],
+      inside: ["Searches, watchlist, and favorite parks", "Sign-ins for the calendar you connect", "A campground cache that expires on its own"],
       outside: ["<span class=\"mono\">recreation.gov</span> for campgrounds and availability", "<span class=\"mono\">nominatim.openstreetmap.org</span> to find the place you search", "Google Calendar, Outlook or iCloud, only if you connect one"]
     }
   };
