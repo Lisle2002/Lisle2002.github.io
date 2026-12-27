@@ -4,10 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicholas Lisle | Chrome extensions, research, and secure-by-default tools</title>
-<meta name="description" content="Nicholas Lisle builds local-first Chrome extensions and Python tools. Two published extensions, a vLLM benchmark on a T4 GPU, and an open-source component library. Starting a cybersecurity graduate program at UCF in January 2027.">
-<meta property="og:title" content="Nicholas Lisle | Projects">
+<meta name="description" content="Nicholas Lisle builds local-first Chrome extensions and Python tools. Two published extensions, a vLLM benchmark on a T4 GPU, and an open-source component library. Moving into cybersecurity through graduate study at UCF.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nicholas Lisle | Chrome extensions, research, and secure-by-default tools">
 <meta property="og:description" content="Local-first Chrome extensions, an LLM serving benchmark, and open-source web components.">
 <meta property="og:url" content="https://lisle2002.github.io/">
+<meta property="og:image" content="https://lisle2002.github.io/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nicholas Lisle: local-first Chrome extensions and secure-by-default tools">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="dark light">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -33,13 +39,17 @@ nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:
 .brand{font-family:"IBM Plex Sans Condensed",sans-serif;font-weight:600;font-size:18px;color:var(--text)}
 .brand:hover{text-decoration:none}
 .navlinks{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.navlinks::-webkit-scrollbar{display:none}
 .navlinks a{color:var(--muted);font-size:14px;font-weight:500;padding:6px 10px;border-radius:6px;white-space:nowrap}
-.navlinks a:hover{color:var(--text);text-decoration:none;background:var(--raised)}
+@media (hover:hover){.navlinks a:hover{color:var(--text);text-decoration:none;background:var(--raised)}}
 .navlinks a.active{color:var(--text);background:var(--raised)}
 header.hero{padding:72px 0 56px}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .hero h1{font-size:clamp(38px,5vw,56px);line-height:1.05;font-weight:700;margin-bottom:22px;max-width:17ch}
-.lede{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 30px}
+.lede{font-size:18px;color:var(--muted);max-width:56ch;margin:0 0 16px}
+.ask{font-size:15px;color:var(--muted);max-width:56ch;margin:0 0 28px}
+.ask b{color:var(--text);font-weight:600}
+.ask a{font-weight:600;white-space:nowrap}
 .doors{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:560px}
 .door{display:block;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;color:var(--text);transition:border-color .15s}
 .door:hover{border-color:var(--accent);text-decoration:none}
@@ -66,7 +76,7 @@ header.hero{padding:72px 0 56px}
 .none b{color:var(--text);font-weight:600;white-space:nowrap}
 .none s{color:var(--muted)}
 .proof{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--surface) 60%,transparent)}
-.proof .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.proof .wrap{display:grid;grid-template-columns:repeat(3,1fr)}
 .metric{padding:22px 20px;border-left:1px solid var(--line)}
 .metric:first-child{border-left:0;padding-left:0}
 .metric b{display:block;font-family:"IBM Plex Sans Condensed",sans-serif;font-size:34px;line-height:1.05;font-weight:700;color:var(--accent);margin-bottom:6px}
@@ -132,13 +142,15 @@ dl.spec dt:nth-last-of-type(1),dl.spec dd:last-of-type{border-bottom:0}
 .contact h2{font-size:30px;font-weight:700;margin-bottom:8px}
 .contact p{margin:0;color:var(--muted);max-width:58ch}
 .contact .actions{max-width:340px}
+.contact p.ask{margin-bottom:8px;font-size:16px}
 footer{padding:44px 0 56px;color:var(--muted);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer nav{display:flex;gap:18px}
 footer a{color:var(--muted)}
 footer a:hover{color:var(--text)}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.research{grid-template-columns:1fr}.research dl.spec{border-right:0;border-bottom:1px solid var(--line)}.proof .wrap{grid-template-columns:1fr 1fr}.metric:nth-child(3){border-left:0;padding-left:0}.metric{border-top:1px solid var(--line)}.metric:nth-child(-n+2){border-top:0}}
-@media (max-width:700px){.wrap{padding:0 20px}.navlinks{display:none}.doors{grid-template-columns:1fr}.flow-body{grid-template-columns:1fr}.boundary{height:26px}.boundary::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:1.5px dashed var(--line-strong)}.boundary svg{transform:translate(-50%,-50%) rotate(90deg)}.zone.outside{padding:4px 0 0}.sheet-top{grid-template-columns:1fr;padding:22px 20px}.actions{justify-content:flex-start;max-width:none}dl.spec{grid-template-columns:1fr}dl.spec dt{padding:14px 20px 0;border-bottom:0}dl.spec dd{padding:4px 20px 14px}.chips{padding:14px 20px}.row{grid-template-columns:1fr;gap:8px}.standards{grid-template-columns:1fr}.std,.std:nth-child(even){padding:20px 0;border-left:0}.timeline li{grid-template-columns:1fr}.contact{grid-template-columns:1fr;padding:26px 22px}.chart{padding:22px 20px}.sec-head h2{font-size:28px}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr}.research{grid-template-columns:1fr}.research dl.spec{border-right:0;border-bottom:1px solid var(--line)}}
+@media (max-width:768px){html{scroll-padding-top:100px}nav.top .wrap{flex-wrap:wrap;height:auto;row-gap:2px;padding-top:10px;padding-bottom:6px}.navlinks{flex:1 0 100%;margin-left:-10px;padding-right:24px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 24px),transparent)}.navlinks a{font-size:13.5px;padding:7px 10px}}
+@media (max-width:700px){.wrap{padding:0 20px}header.hero{padding:36px 0 32px}.hero-grid{gap:28px}.hero h1{font-size:32px;margin-bottom:16px}.lede{font-size:16px;margin-bottom:12px}.ask{margin-bottom:20px}.doors{gap:8px}.door{padding:12px 14px}.door span{display:none}.door em{margin-top:4px}.flow{padding:16px}.flow-head{margin-bottom:12px}.zone.inside{padding:12px}.zone ul{gap:6px}.zone li{padding:7px 10px;font-size:13.5px}.none{margin-top:12px;padding-top:12px}.proof .wrap{grid-template-columns:1fr}.metric,.metric:first-child{display:flex;align-items:baseline;gap:14px;padding:12px 0;border-left:0;border-top:1px solid var(--line)}.metric:first-child{border-top:0}.metric b{font-size:26px;min-width:52px;margin:0}.doors{grid-template-columns:1fr}.flow-body{grid-template-columns:1fr}.boundary{height:26px}.boundary::before{top:50%;bottom:auto;left:0;right:0;border-left:0;border-top:1.5px dashed var(--line-strong)}.boundary svg{transform:translate(-50%,-50%) rotate(90deg)}.zone.outside{padding:4px 0 0}.sheet-top{grid-template-columns:1fr;padding:22px 20px}.actions{justify-content:flex-start;max-width:none}dl.spec{grid-template-columns:1fr}dl.spec dt{padding:14px 20px 0;border-bottom:0}dl.spec dd{padding:4px 20px 14px}.chips{padding:14px 20px}.row{grid-template-columns:1fr;gap:8px}.standards{grid-template-columns:1fr}.std,.std:nth-child(even){padding:20px 0;border-left:0}.timeline li{grid-template-columns:1fr}.contact{grid-template-columns:1fr;padding:26px 22px}.chart{padding:22px 20px}.sec-head h2{font-size:28px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important}}
 .skip{position:absolute;left:-9999px;top:10px;z-index:50;background:var(--accent);color:var(--accent-ink);padding:8px 14px;border-radius:8px;font-weight:600}
 .skip:focus{left:16px}
@@ -151,8 +163,8 @@ footer a:hover{color:var(--text)}
     <a class="brand" href="#top">Nicholas Lisle</a>
     <div class="navlinks">
       <a href="#work">Shipped work</a>
-      <a href="#research">Research</a>
       <a href="#how-i-build">How I build</a>
+      <a href="#research">Research</a>
       <a href="#experience">Experience</a>
       <a href="#contact">Contact</a>
     </div>
@@ -163,10 +175,11 @@ footer a:hover{color:var(--text)}
   <div class="wrap hero-grid">
     <div>
       <h1>I build browser tools that do the tedious work and keep your data on your machine.</h1>
-      <p class="lede">Two Chrome extensions in production, a GPU inference benchmark, and an open-source component library. Psychology graduate from Southeastern University, starting a cybersecurity graduate program at UCF in January 2027.</p>
+      <p class="lede">Two Chrome extensions in production, a GPU inference benchmark, and an open-source component library. Psychology graduate from Southeastern University, moving into cybersecurity through graduate study at UCF.</p>
+      <p class="ask"><b>Looking for:</b> security engineering, AI/systems research, or technical collaboration. <a href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">Message me on LinkedIn</a></p>
       <div class="doors">
+        <a class="door" href="#how-i-build"><strong>Security and engineering teams</strong><span>Data boundaries, permissions, trade-offs, and benchmark method.</span><em>See how they're built</em></a>
         <a class="door" href="#work"><strong>Builders, land buyers, and ops teams</strong><span>What the extensions do and what they've delivered.</span><em>See the extensions</em></a>
-        <a class="door" href="#how-i-build"><strong>Security and engineering teams</strong><span>Data boundaries, permissions, and benchmark method.</span><em>See how they're built</em></a>
       </div>
     </div>
     <aside class="flow" aria-labelledby="flow-title">
@@ -192,7 +205,6 @@ footer a:hover{color:var(--text)}
     <div class="metric"><b>2</b><span>Chrome extensions live on the Chrome Web Store</span></div>
     <div class="metric"><b>6</b><span>permit software systems read, across 7 counties and towns</span></div>
     <div class="metric"><b>179</b><span>lots checked in one builder's Eagle County run</span></div>
-    <div class="metric"><b>2.6&times;</b><span>throughput with vLLM vs. Hugging Face on a T4 GPU</span></div>
   </div>
 </div>
 
@@ -219,7 +231,7 @@ footer a:hover{color:var(--text)}
           <dt>Problem</dt><dd>Builders and land buyers research permit history one lot at a time on county websites. A few hundred lots takes days by hand.</dd>
           <dt>Constraint</dt><dd>Every county runs different permit software, some portals require the user's own sign-in, and a long list can run for more than an hour.</dd>
           <dt>Architecture</dt><dd>A Manifest V3 extension with a reader for each permit system: Tyler EnerGov, Accela, ArcGIS, CentralSquare eTRAKiT, CityView, and OpenGov. It works in the user's own tab and is read-only: a guard refuses anything that would submit, pay, schedule, or change a record. Runs can pause and resume, and every reading is kept as history.</dd>
-          <dt>Proof</dt><dd>Live in 7 counties and towns across Colorado, Florida, North Carolina, and Washington. One builder's run checked 179 lots in Eagle County, Colorado.</dd>
+          <dt>Proof</dt><dd>Live in 7 counties and towns across Colorado, Florida, North Carolina, and Washington. One builder's run read all 179 lots in Eagle County, Colorado, with no failures, in about 1.5 hours of active run time.</dd>
         </dl>
         <div class="chips"><small>Data and permissions</small><span class="chip">Site access one portal at a time</span><span class="chip">Read-only guard</span><span class="chip">Paid lookups ask first</span><span class="chip">API keys never exported</span><span class="chip">No CAPTCHA workarounds</span></div>
       </article>
@@ -241,17 +253,32 @@ footer a:hover{color:var(--text)}
         <dl class="spec">
           <dt>Problem</dt><dd>Popular campgrounds book out minutes after reservations open, and it's hard to tell which sites fit a specific RV or exactly when your dates release.</dd>
           <dt>Constraint</dt><dd>Booking windows differ by campground and by state park system, Recreation.gov sometimes refuses direct requests, and site-size data isn't always complete.</dd>
-          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week) to avoid repeat requests. If a request is refused, it retries from an open Recreation.gov tab—the only site it ever scripts. A rules engine works out release times for Washington, Oregon, California, and Florida state parks without scraping those systems.</dd>
-          <dt>Proof</dt><dd>Every site gets a rig-fit rating (Confirmed Fit, Likely, or Verify Pad) with the exact detail to check. Reminders arrive as Chrome alerts, and trips sync to Google Calendar, Outlook, or Apple iCloud.</dd>
+          <dt>Architecture</dt><dd>A side-panel Manifest V3 extension. Results are cached locally with expiry (availability in minutes, site details for a week), and requests go one at a time, at least 1.2 seconds apart on Recreation.gov; a rate limit is waited out as the site asks. If Recreation.gov refuses a request from the extension itself (HTTP 401/403 or a CORS error), the same read is repeated once from an open recreation.gov tab, with that tab's session, the way the site's own pages make it. It's the only site the extension ever scripts. A rules engine works out release times for Washington, Oregon, California, and Florida state parks without scraping those systems, and a rig-fit check rates every site Confirmed Fit, Likely, or Verify Pad, naming the exact detail to check.</dd>
+          <dt>Proof</dt><dd>In its test suite, the site matcher runs on real Recreation.gov records from four campgrounds and returns exactly the sites that are free both nights and fit the rig. All 112 automated tests pass.</dd>
         </dl>
         <div class="chips"><small>Data and permissions</small><span class="chip">Contacts only Recreation.gov, OpenStreetMap, and your calendar</span><span class="chip">Calendar sign-ins stay local</span><span class="chip">Disconnect deletes tokens</span><span class="chip">No account or analytics</span></div>
       </article>
     </div>
   </section>
 
+  <section class="block" id="how-i-build">
+    <span id="standards" aria-hidden="true"></span>
+    <div class="wrap">
+      <div class="sec-head"><h2>How I build</h2><p>Rules that must hold as I add portals and features: how each is enforced, what it costs, and where it's documented. The extensions' source is private; the benchmark is fully public.</p></div>
+      <div class="standards">
+        <div class="std"><h3>Read-only on permit portals</h3><p class="how"><b>Enforced by</b> an allowlist. When a run starts, Parcel Permit Scout puts a guard into the portal page that refuses any request that isn't a plain read, unless it's on that portal's short list of search and next-page requests. Clicks pass a second check that refuses controls like submit, pay, apply, or schedule.</p><p class="how"><b>Check it</b> in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#read-only-guarantee">read-only guarantee</a> and the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#verification--release-log">release log</a>, which lists live checks against reference parcels with known permit history, and test results, for recent releases.</p><p class="how"><b>Gave up</b> any action on a portal beyond reading. Applying, requesting an inspection, or paying a fee stays manual.</p></div>
+        <div class="std"><h3>Access one site at a time</h3><p class="how"><b>Enforced by</b> the manifest. Parcel Permit Scout ships with one built-in portal, and every other site is an optional permission the browser asks for when you add it. Opening Day Scout can reach only the services it lists.</p><p class="how"><b>Check it</b> in the permission tables for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#permissions">Parcel Permit Scout</a> and <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#permissions">Opening Day Scout</a>.</p><p class="how"><b>Gave up</b> one-click setup. Every added county means another browser permission prompt, and Opening Day Scout can't reach a new service without an update.</p></div>
+        <div class="std"><h3>Nothing runs until you start it</h3><p class="how"><b>Enforced by</b> loading the page reader only when you start a check and asking before every paid lookup. It never answers robot checks, and on portals that need a sign-in, you sign in yourself.</p><p class="how"><b>Check it</b> in the <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#leaves">data-sharing section</a> of the privacy policy and the portal table in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p><p class="how"><b>Gave up</b> scheduled re-checks. Parcel Permit Scout's results are only as fresh as your last run, and every paid lookup costs a click.</p></div>
+        <div class="std"><h3>New portals can't break old ones</h3><p class="how"><b>Enforced by</b> a separate reader for each permit system, and a short pilot in your browser before a new county runs a full check. Every reading is kept as history, so a change in results is visible instead of silent.</p><p class="how"><b>Check it</b> in the list of supported places and software in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p><p class="how"><b>Gave up</b> speed of expansion. Each new permit system needs its own reader, and each new county a pilot run, before it's trusted.</p></div>
+        <div class="std"><h3>Secrets never leave storage</h3><p class="how"><b>Enforced by</b> building backups, problem reports, and exports without API keys. Disconnecting a calendar deletes its stored token and revokes Google access.</p><p class="how"><b>Check it</b> in what stays local for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#local">Parcel Permit Scout</a> and the data controls for <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#control">Opening Day Scout</a>.</p><p class="how"><b>Gave up</b> painless restores. A restored backup or a new computer means entering API keys again and reconnecting your calendar.</p></div>
+        <div class="std"><h3>Measurements are reproducible</h3><p class="how"><b>Enforced by</b> publishing the benchmark script, its dependencies, the raw output, and the Colab run with every result, along with its limits.</p><p class="how"><b>Check it</b> in the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4/blob/main/results-benchmark_output.txt">raw benchmark output</a> and the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">repository</a>.</p><p class="how"><b>Gave up</b> a broad claim. The result covers one model, one batch size, and one GPU, not LLM serving in general.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="research">
     <div class="wrap">
-      <div class="sec-head"><h2>Research</h2><p>UCF CAP6614 final project, completed solo: implementation, experiments, analysis, and report.</p></div>
+      <div class="sec-head"><h2>Research</h2><p>Final project for UCF's CAP6614 graduate course, completed solo: implementation, experiments, analysis, and report.</p></div>
       <article class="sheet">
         <div class="sheet-top">
           <div>
@@ -325,28 +352,13 @@ footer a:hover{color:var(--text)}
     </div>
   </section>
 
-  <section class="block" id="how-i-build">
-    <span id="standards" aria-hidden="true"></span>
-    <div class="wrap">
-      <div class="sec-head"><h2>How I build</h2><p>Rules that must hold as I add portals and features, how each is enforced, and where to verify them.</p></div>
-      <div class="standards">
-        <div class="std"><h3>Read-only on permit portals</h3><p class="how"><b>Enforced by</b> a guard in Parcel Permit Scout's page reader that refuses any action that would submit, apply, pay, schedule, or change a record.</p><p class="how"><b>Checked by</b> validating releases against reference parcels with known permit history.</p></div>
-        <div class="std"><h3>Access one site at a time</h3><p class="how"><b>Enforced by</b> the manifest. Parcel Permit Scout ships with one built-in portal, and every other site is an optional permission the browser asks for when you add it. Opening Day Scout can reach only the services it lists.</p><p class="how"><b>Check it</b> in the permission tables for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#permissions">Parcel Permit Scout</a> and <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#permissions">Opening Day Scout</a>. Every update also passes Chrome Web Store review.</p></div>
-        <div class="std"><h3>Nothing runs until you start it</h3><p class="how"><b>Enforced by</b> loading the page reader only when you start a check, asking before every paid lookup, and scripting Recreation.gov only to retry a refused request. It never answers robot checks, and on portals that need a sign-in, you sign in yourself.</p><p class="how"><b>Check it</b> in the <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#leaves">data-sharing section</a> of the privacy policy and the portal table in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p></div>
-        <div class="std"><h3>New portals can't break old ones</h3><p class="how"><b>Enforced by</b> a separate reader for each permit system, and a short pilot in your browser before a new county runs a full check. Every reading is kept as history, so a change in results is visible instead of silent.</p><p class="how"><b>Check it</b> in the list of supported places and software in the <a href="https://github.com/Lisle2002/Parcel-Permit-Scout#permit-websites-it-reads">README</a>.</p></div>
-        <div class="std"><h3>Secrets never leave storage</h3><p class="how"><b>Enforced by</b> building backups, problem reports, and exports without API keys. Disconnecting a calendar deletes its stored token and revokes Google access.</p><p class="how"><b>Check it</b> in what stays local for <a href="https://lisle2002.github.io/Parcel-Permit-Scout/privacy.html#local">Parcel Permit Scout</a> and the data controls for <a href="https://lisle2002.github.io/Opening-Day-Scout/privacy.html#control">Opening Day Scout</a>.</p></div>
-        <div class="std"><h3>Measurements are reproducible</h3><p class="how"><b>Enforced by</b> publishing the benchmark script, its dependencies, the raw output, and the Colab run with every result, along with its limits.</p><p class="how"><b>Check it</b> in the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4/blob/main/results-benchmark_output.txt">raw benchmark output</a> and the <a href="https://github.com/Lisle2002/Efficient-LLM-Serving-T4">repository</a>.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="block" id="experience">
     <div class="wrap">
       <div class="sec-head"><h2>Experience and education</h2></div>
       <ul class="timeline">
         <li><div class="when">Dec 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Opening Day Scout</p><p>Designed, built, and published a Chrome extension that helps RV owners and campers find sites that fit their rig and book the minute reservations open.</p></div></li>
         <li><div class="when">Oct 2026 to present</div><div><h3>Creator and developer</h3><p class="where">Parcel Permit Scout</p><p>Designed, built, and published a Chrome extension that researches permits and inspections for builders, developers, land buyers, and agents, and helps them reach lot owners.</p></div></li>
-        <li><div class="when">Starting Jan 2027</div><div><h3>Graduate program in cybersecurity</h3><p class="where">University of Central Florida</p></div></li>
+        <li><div class="when">2026</div><div><h3>Graduate coursework</h3><p class="where">University of Central Florida</p><p>Completed CAP6614 with a solo final project (see Research). Next: UCF's cybersecurity graduate program.</p></div></li>
         <li><div class="when">2026</div><div><h3>B.S. in Psychology</h3><p class="where">Southeastern University</p></div></li>
       </ul>
     </div>
@@ -355,7 +367,7 @@ footer a:hover{color:var(--text)}
   <section id="contact">
     <div class="wrap">
       <div class="contact">
-        <div><h2>Get in touch</h2><p>For work, research, or collaboration, message me on LinkedIn. For help with an extension or a feature request, open an issue on its GitHub page.</p></div>
+        <div><h2>Get in touch</h2><p class="ask"><b>Looking for:</b> security engineering, AI/systems research, or technical collaboration. <a href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">Message me on LinkedIn</a></p><p>For help with an extension or a feature request, open an issue on its GitHub page.</p></div>
         <div class="actions">
           <a class="btn primary" href="https://www.linkedin.com/in/nicholas-lisle-ab7092370/">Message me on LinkedIn</a>
           <a class="btn" href="https://github.com/Lisle2002/Parcel-Permit-Scout/issues/new/choose">Parcel Permit Scout support</a>
@@ -414,7 +426,9 @@ footer a:hover{color:var(--text)}
       entries.forEach(function(en){
         if (en.isIntersecting && links[en.target.id]) {
           Object.keys(links).forEach(function(k){ links[k].classList.remove("active"); });
-          links[en.target.id].classList.add("active");
+          var a = links[en.target.id], strip = a.parentElement;
+          a.classList.add("active");
+          if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: Math.max(0, a.offsetLeft - strip.offsetLeft - (strip.clientWidth - a.offsetWidth) / 2), behavior: reduce ? "auto" : "smooth" });
         }
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
