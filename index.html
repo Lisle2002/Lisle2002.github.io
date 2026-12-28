@@ -278,7 +278,7 @@ footer a:hover{color:var(--text)}
           <dt>Problem</dt><dd>Clearing years of old activity from an X account by hand means opening and removing items one at a time.</dd>
           <dt>Constraint</dt><dd>Deletions can't be undone, X changes its pages without notice, and X's rules warn that scripting its site can get an account suspended. The extension's website says so plainly.</dd>
           <dt>Architecture</dt><dd>A Manifest V3 extension that works in the user's own signed-in tab. A background coordinator owns each job, so it survives page changes and can pause, resume, or stop. A Keep List is checked again right before every action, and if it can't be read, nothing runs. Results are reported as confirmed, unconfirmed, skipped, or failed.</dd>
-          <dt>Proof</dt><dd>All 1,114 automated tests pass, plus 114 checks in a real Chromium browser against stand-in pages. Core cleanups have also been run on a live X account; Messages cleanup is still experimental.</dd>
+          <dt>Proof</dt><dd>All 1,117 automated tests pass, plus 114 checks in a real Chromium browser against stand-in pages. Core cleanups and Messages cleanup have also been run on a live X account.</dd>
         </dl>
         <div class="chips"><small>Data and permissions</small><span class="chip">Reaches only X</span><span class="chip">Two browser permissions</span><span class="chip">Review before every run</span><span class="chip">Never asks for a password</span></div>
       </article>
