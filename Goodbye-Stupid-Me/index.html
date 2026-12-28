@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goodbye Stupid Me: bulk cleanup for X (Twitter), a Chrome extension</title>
+<meta name="description" content="A free Chrome extension that bulk-cleans your own X (Twitter) account: posts, replies, reposts, likes, bookmarks and follows, with a Keep List for what stays.">
+<link rel="canonical" href="https://lisle2002.github.io/Goodbye-Stupid-Me/">
+<link rel="icon" href="assets/favicon.png">
+<meta name="theme-color" content="#15202b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Goodbye Stupid Me: bulk cleanup for X (Twitter)">
+<meta property="og:description" content="A free Chrome extension that bulk-cleans your own X (Twitter) account: posts, replies, reposts, likes, bookmarks and follows, with a Keep List for what stays.">
+<meta property="og:url" content="https://lisle2002.github.io/Goodbye-Stupid-Me/">
+<meta property="og:image" content="https://lisle2002.github.io/Goodbye-Stupid-Me/assets/1-clean-up.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root { --bg: #f4f7f9; --card: #ffffff; --fg: #15202b; --muted: #536471; --line: #d9e1e7; --brand: #15202b; --brand-2: #1c2d3c; --brand-fg: #ffffff; --lead: #c4d3de; --amber: #1d9bf0; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0c141b; --card: #15202b; --fg: #e7edf2; --muted: #9fb0bd; --line: #2a3a48; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding-left: 16px; padding-right: 16px; }
+  header { background: linear-gradient(160deg, var(--brand-2) 0%, var(--brand) 70%); color: var(--brand-fg); }
+  .hero { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; padding-block: 52px; }
+  .hero img { width: 120px; height: 120px; }
+  h1 { margin: 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; letter-spacing: -0.015em; }
+  .tagline { margin: 6px 0 0; color: #8ecdf8; font-weight: 700; font-size: 1.2rem; }
+  .lead { margin: 10px 0 20px; font-size: 1.13rem; color: var(--lead); max-width: 62ch; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; text-decoration: none; font-weight: 650; padding: 11px 18px; border-radius: 9px; }
+  .btn.main { background: var(--amber); color: #06131d; }
+  .btn.soon { background: rgba(255,244,220,.14); border: 1.5px dashed rgba(255,244,220,.55); color: var(--brand-fg); cursor: default; }
+  .btn.ghost { border: 1.5px solid var(--lead); color: var(--brand-fg); }
+  main { padding-block: 36px 56px; display: grid; gap: 44px; }
+  h2 { font-size: 1.45rem; margin: 0 0 12px; }
+  .grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: 0.97rem; }
+  ol.steps { margin: 0; padding-left: 1.3em; display: grid; gap: 6px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--muted); font-size: 0.9rem; margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.97rem; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .tablewrap { overflow-x: auto; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: start; }
+  .split p:first-child { margin-top: 0; }
+  .split ul { padding-left: 1.2em; }
+  .note { color: var(--muted); font-size: 0.92rem; margin: 10px 0 0; }
+  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  footer { border-top: 1px solid var(--line); padding-block: 22px 36px; color: var(--muted); font-size: 0.92rem; }
+  footer a { margin-right: 16px; }
+  @media (max-width: 560px) { .hero { grid-template-columns: 1fr; padding-block: 34px; } .hero img { width: 88px; height: 88px; } }
+  .warn { border-left: 4px solid #d9822b; background: var(--card); border-radius: 8px; padding: 14px 18px; }
+  .warn p { margin: 0; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hero">
+    <img src="assets/icon128.png" alt="" width="120" height="120">
+    <div>
+      <h1>Goodbye Stupid Me</h1>
+      <p class="tagline">Bulk cleanup for X (Twitter)</p>
+      <p class="lead">Clear out old posts, replies, reposts, likes, bookmarks and follows from your own account. You choose what goes, protect what stays, and see the plan before anything is deleted.</p>
+      <div class="cta">
+        <span class="btn soon">Coming soon to the Chrome Web Store</span>
+        <a class="btn ghost" href="https://github.com/Lisle2002/Lisle2002.github.io/issues/new?title=%5BGoodbye%20Stupid%20Me%5D%20">Report a problem</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>What it does</h2>
+    <div class="grid3">
+      <div class="card"><h3>Live Clean</h3><p>Remove likes, replies, reposts, posts, bookmarks and follows from the account you are signed in to. Filter by date or keyword, and set a limit for each run.</p></div>
+      <div class="card"><h3>Archive cleanup</h3><p>Load the archive you downloaded from X to find older posts and likes, then remove them. The file is read in your browser and never uploaded.</p></div>
+      <div class="card"><h3>Block or mute a list</h3><p>Paste usernames and it visits each profile in turn.</p></div>
+      <div class="card"><h3>Messages (experimental)</h3><p>Scan one-to-one chats, search by keyword, and delete the messages or conversations you pick. Group chats are not supported.</p></div>
+      <div class="card"><h3>Keep List</h3><p>Accounts on it are never unfollowed, blocked or muted. Posts on it are never removed. It is checked again right before each action.</p></div>
+      <div class="card"><h3>Clear results</h3><p>Each item is reported as confirmed, unconfirmed, skipped or failed, so you know what to check on X.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>See it</h2>
+    <div class="shots">
+      <figure><img src="assets/1-clean-up.png" alt="The Live Clean tab with a checkbox for each kind of cleanup" loading="lazy" width="1280" height="800"><figcaption>Choose what to clean</figcaption></figure>
+      <figure><img src="assets/2-filters.png" alt="Date and keyword filters with a limit of 25 actions" loading="lazy" width="1280" height="800"><figcaption>Narrow it down</figcaption></figure>
+      <figure><img src="assets/3-review.png" alt="The review shown before a run starts" loading="lazy" width="1280" height="800"><figcaption>Review before starting</figcaption></figure>
+      <figure><img src="assets/4-keep-list.png" alt="A Keep List with three accounts and one post" loading="lazy" width="1280" height="800"><figcaption>Protect accounts and posts</figcaption></figure>
+      <figure><img src="assets/5-messages.png" alt="The Messages review window with invented conversations" loading="lazy" width="1280" height="800"><figcaption>Messages review</figcaption></figure>
+    </div>
+    <p class="note">The accounts, posts and chats in these pictures are invented.</p>
+  </section>
+
+  <section id="before">
+    <h2>Before you use it</h2>
+    <div class="warn"><p><b>Your account could be restricted.</b> The extension works by pressing the buttons on X's own pages for you. <a href="https://help.x.com/en/rules-and-policies/x-automation">X's automation rules</a> say not to script the website, and that doing so can lead to permanent suspension. Whether to use it is your decision. Small limits and the slow speed keep a run modest, but they do not make it allowed.</p></div>
+    <ul>
+      <li><b>Deleting is permanent.</b> The extension cannot undo anything. Download your X archive first if you might want something back.</li>
+      <li><b>Start small.</b> Use Preview, then the switch that stops after 10 actions, and check the result on X.</li>
+      <li><b>X changes its pages.</b> When that happens, a cleanup may skip items or stop until the extension is updated.</li>
+      <li><b>Some parts have had less testing on X:</b> Messages, mute, and deleting posts from an archive.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Private by design</h2>
+    <div class="grid3">
+      <div class="card"><h3>No developer server</h3><p>Nothing is sent to the developer. No ads, no analytics, no tracking. <a href="privacy.html">Privacy policy</a>.</p></div>
+      <div class="card"><h3>No password needed</h3><p>It uses the X session already open in your browser and never asks for your password or chat passcode.</p></div>
+      <div class="card"><h3>Only on X</h3><p>It can reach x.com and twitter.com, and no other website.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Get started</h2>
+    <ol class="steps">
+      <li>Open x.com, sign in, and click the extension's icon.</li>
+      <li>Add anyone or anything you want to protect to the <b>Keep List</b>, and press <b>Save Keep List</b>.</li>
+      <li>Tick one kind of cleanup, turn on the small live run, and press <b>Preview</b>.</li>
+      <li>Press <b>Start</b>, read the review, and confirm. <b>Stop</b> ends the run at any time.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://github.com/Lisle2002/Lisle2002.github.io/issues/new?title=%5BGoodbye%20Stupid%20Me%5D%20">Report a problem</a><a href="privacy.html">Privacy policy</a><a href="https://lisle2002.github.io/">Made by Nicholas Lisle</a></p>
+    <p>Goodbye Stupid Me is an independent tool. It is not affiliated with, endorsed by or connected to X Corp. X and Twitter are trademarks of their owner and are used here only to say what the extension works with.</p>
+  </div>
+</footer>
+</body>
+</html>
