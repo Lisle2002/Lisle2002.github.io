@@ -56,6 +56,13 @@
   @media (max-width: 560px) { .hero { grid-template-columns: 1fr; padding-block: 34px; } .hero img { width: 88px; height: 88px; } }
   .warn { border-left: 4px solid #d9822b; background: var(--card); border-radius: 8px; padding: 14px 18px; }
   .warn p { margin: 0; }
+  .video { position: relative; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: var(--brand); }
+  .video img, .video iframe { width: 100%; height: 100%; display: block; border: 0; }
+  .video .play { position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 50%; background: var(--amber); box-shadow: 0 6px 24px rgba(0,0,0,.35); transition: transform .15s; }
+  .video .play::after { content: ""; position: absolute; left: 38px; top: 29px; border-style: solid; border-width: 19px 0 19px 31px; border-color: transparent transparent transparent #06131d; }
+  .video:hover .play, .video:focus-visible .play { transform: scale(1.08); }
+  @media (max-width: 560px) { .video .play { width: 60px; height: 60px; margin: -30px 0 0 -30px; } .video .play::after { left: 24px; top: 18px; border-width: 12px 0 12px 19px; } }
+  document.querySelectorAll('a.video[data-id]').forEach(function (a) {
 </style>
 </head>
 <body>
@@ -68,6 +75,7 @@
       <p class="lead">Clear out old posts, replies, reposts, likes, bookmarks and follows from your own account. You choose what goes, protect what stays, and see the plan before anything is deleted.</p>
       <div class="cta">
         <span class="btn soon">Coming soon to the Chrome Web Store</span>
+        <a class="btn ghost" href="#video">Watch the 58-second video</a>
         <a class="btn ghost" href="https://github.com/Lisle2002/Lisle2002.github.io/issues/new?title=%5BGoodbye%20Stupid%20Me%5D%20">Report a problem</a>
       </div>
     </div>
@@ -75,6 +83,15 @@
 </header>
 
 <main class="wrap">
+  <section id="video">
+    <h2>See it in 58 seconds</h2>
+    <a class="video" href="https://www.youtube.com/watch?v=Radg79pVZxM" data-id="Radg79pVZxM" aria-label="Play the 58-second video">
+      <img src="assets/demo-video.jpg" alt="Goodbye Stupid Me video: bulk cleanup for X (Twitter)" width="1280" height="720">
+      <span class="play" aria-hidden="true"></span>
+    </a>
+    <p class="note">The posts in it are invented. The video loads from YouTube only when you press play. You can also <a href="https://www.youtube.com/watch?v=Radg79pVZxM">watch it on YouTube</a>.</p>
+  </section>
+
   <section>
     <h2>What it does</h2>
     <div class="grid3">
@@ -136,5 +153,22 @@
     <p>Goodbye Stupid Me is an independent tool. It is not affiliated with, endorsed by or connected to X Corp. X and Twitter are trademarks of their owner and are used here only to say what the extension works with.</p>
   </div>
 </footer>
+<script>
+  // The demo video loads from YouTube (its privacy-enhanced player) only when the picture is pressed; without scripts the link opens YouTube.
+  document.querySelectorAll('a.video[data-id]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var box = document.createElement('div');
+      box.className = 'video';
+      var f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-id') + '?autoplay=1&rel=0';
+      f.title = 'Goodbye Stupid Me: 58-second video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      box.appendChild(f);
+      a.replaceWith(box);
+    });
+  });
+</script>
 </body>
 </html>
